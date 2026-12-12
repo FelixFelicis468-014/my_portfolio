@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Naveen's Portfolio </title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=Montserrat:wght@400;500;600;700;800;900&amp;family=Nanum+Brush+Script&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style id="appCustomStyles">
+    :root {
+      --font-display: 'Montserrat', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-kr: 'Noto Sans KR', sans-serif;
+      --font-brush: 'Nanum Brush Script', 'Caveat', cursive;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 25% 20%, rgba(72, 65, 92, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 78% 80%, rgba(38, 42, 75, 0.65) 0%, transparent 55%),
+        linear-gradient(160deg, #5c4e58 0%, #6b5c65 40%, #4e4554 75%, #353042 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Shadow Monarch Deep Blue Card (Exact Reference Match) */
+    .card-sung {
+      background:
+        radial-gradient(ellipse at 28% 62%, rgba(48, 44, 136, 0.82) 0%, transparent 58%),
+        radial-gradient(ellipse at 72% 45%, rgba(13, 23, 74, 0.94) 0%, transparent 68%),
+        linear-gradient(105deg, #1c1c58 0%, #1d256e 38%, #0f1b52 72%, #0b1542 100%);
+      box-shadow:
+        0 30px 65px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(120, 155, 255, 0.12) inset;
+    }
+
+    /* Alternate Shadow Card Themes */
+    .card-theme-violet {
+      background:
+        radial-gradient(ellipse at 32% 55%, rgba(109, 40, 217, 0.65) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 45%, rgba(30, 15, 60, 0.92) 0%, transparent 70%),
+        linear-gradient(105deg, #1f1135 0%, #3b1963 40%, #1c0f38 75%, #0f0722 100%);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(192, 132, 252, 0.16) inset;
+    }
+    .card-theme-obsidian {
+      background:
+        radial-gradient(ellipse at 32% 50%, rgba(56, 189, 248, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 45%, rgba(15, 23, 42, 0.95) 0%, transparent 70%),
+        linear-gradient(105deg, #090d16 0%, #111827 42%, #0f172a 75%, #050811 100%);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.18) inset;
+    }
+    .card-theme-crimson {
+      background:
+        radial-gradient(ellipse at 32% 50%, rgba(185, 28, 28, 0.65) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 45%, rgba(69, 10, 10, 0.92) 0%, transparent 70%),
+        linear-gradient(105deg, #2a0a0e 0%, #5c151b 40%, #3b0d11 75%, #1f0608 100%);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(248, 113, 113, 0.16) inset;
+    }
+    .card-theme-emerald {
+      background:
+        radial-gradient(ellipse at 32% 50%, rgba(16, 120, 80, 0.62) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 45%, rgba(6, 55, 42, 0.92) 0%, transparent 70%),
+        linear-gradient(105deg, #0b2922 0%, #134e3a 40%, #0d382b 75%, #071f18 100%);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(52, 211, 153, 0.16) inset;
+    }
+
+    /* Brush-style S RANK badge matching reference image */
+    .s-rank-glyph {
+      font-family: var(--font-brush);
+      font-size: 4.1rem;
+      line-height: 0.75;
+      color: #f6d345;
+      text-shadow:
+        -1.5px -1.5px 0 #ffffff,
+        1.5px -1.5px 0 #ffffff,
+        -1.5px 1.5px 0 #ffffff,
+        1.5px 1.5px 0 #ffffff,
+        0 4px 14px rgba(246, 211, 69, 0.45);
+      display: inline-block;
+      transform: rotate(-4deg) translateY(3px);
+      user-select: none;
+    }
+
+    .rank-label {
+      font-family: var(--font-brush);
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.92);
+      margin-left: 6px;
+    }
+
+    /* Character pop-out effect: head breaks above the top edge of the card */
+    .char-popout-wrapper {
+      position: absolute;
+      bottom: 0;
+      left: 55%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Admin toolbar is completely hidden from regular viewers; only visible when Admin Mode is unlocked */
+    .admin-only-tools {
+      display: none;
+    }
+    .admin-only-tools.admin-unlocked {
+      display: flex;
+    }
+
+    /* Right navigation rail styling */
+    .rail-item {
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: right;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .rail-item.active {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.35);
+      margin-bottom: 6px;
+    }
+    .rail-item.active::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+      display: inline-block;
+    }
+    .rail-item.inactive {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.66);
+      padding: 3.5px 0;
+    }
+    .rail-item.inactive:hover {
+      color: rgba(255, 255, 255, 0.96);
+      transform: translateX(-4px);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 4px;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .panel-animate {
+      animation: panelFadeIn 0.26s ease-out forwards;
+    }
+
+    @media (max-width: 860px) {
+      .char-popout-wrapper {
+        left: 62%;
+        opacity: 0.35;
+      }
+
+    }
+    @media (max-width: 640px) {
+      .char-popout-wrapper {
+        left: 70%;
+        opacity: 0.25;
+      }
+      .rail-item.active {
+        font-size: 1.1rem;
+      }
+      .rail-item.inactive {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-sky-400 selection:text-slate-950 p-4 sm:p-8">
+
+  <!-- ONLY THE SHADOW MONARCH CARD -->
+  <main class="relative z-10 w-full max-w-[920px] pt-16 pb-4">
+
+    <section id="cardSectionSung" class="relative">
+      <div id="heroCardSung" class="hero-card relative w-full min-h-[460px] sm:min-h-[480px] rounded-[16px] px-6 sm:px-10 py-6 flex flex-col justify-between overflow-visible card-theme-obsidian">
+
+        <!-- Inner Clipped Layer for Rising Fiery Embers Canvas -->
+        <div class="absolute inset-0 rounded-[16px] overflow-hidden pointer-events-none z-0">
+          <canvas id="canvasEmbers" class="w-full h-full block" width="882" height="480"></canvas>
+          <div class="absolute inset-0 bg-gradient-to-r from-indigo-950/35 via-transparent to-slate-950/30"></div>
+        </div>
+
+        <!-- Top Navigation Bar (Exact Reference Layout) -->
+        <nav class="relative z-30 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-6 sm:gap-10">
+            <!-- Three Dots (Opens Portfolio / Character Settings) + Stylized Korean Logo -->
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="btnCardMenu" class="text-white/85 hover:text-white p-1 transition" title="Menu">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+                  <circle cx="8" cy="2.5" r="1.5"></circle>
+                  <circle cx="8" cy="8" r="1.5"></circle>
+                  <circle cx="8" cy="13.5" r="1.5"></circle>
+                </svg>
+              </button>
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAeCAYAAABTwyyaAAAEiklEQVRYCdXBfYzXdR0A8NfnuAcPhDw67LBkeDDBGKVx5+zOYAgsNSUUnQ9oxKZsumKLdQk0dZPVLkltZqhgmg+hnvMJHUqdOxrz0NFwit7hw4Ss9O5EYHd0PNzB2z++beT6Bd+JtN3rlSLCQJQiwkCUIsJAlCLCQJQiwlEqwkGFFaPfMZAiwjFQjH7HUIoIA1GKCP8HRUg44AuSIsJRKMV+X4wS9MkpRYTP6Vv4MR5Ci8KqsRM7Za5EP5pkTkQXyjEFL6NHDiki5FCEekzGo3gflWjCrXgRpdjvkDJ8F9sxEd2ow+u4D3UYiT4Mwnl4ABvkkCJCTrNxJa5DF8qxDG1YhX3Yh4swCn/HOvSiEX/GB1iARViIPTiAfnRjBFagwxGkiJBTDRrwK2zCBCxGGW5FH76KSRiG3ViOiZiFRozHHPwawzEeXejAXKzFajmkiJDTJViID/FHVGM67sGzMlMwE+34F9rQizPwJq7CAdwoczX243HMwRrslEOKCDmUYRSqMQqtKMEiPIEnUYXhmIGz8AZ2oxntMvNQgdtlJqMer6AUvehGLT7EGv9DighH4RE8iadxNUrwFsbjDXwJZVgrMwmTcR96UIkaDMcqVKAfd6Me1+MFBaSIcARV6MAQJOyWOQnn459Yj2L8DL1YiRFI2OyQwRiKTplLMQ07sBUrZWqwGkvwBwWkiPA5DMVV6MTJmIpZqMQ8bEQ1WrFFYTdgOlZiD27GL7EWp6MJZ2OrAlJEOIwTcTLK0YleDEIPbkMf1uM6rMCD/luFzJkow2qMRivaMU3mFvwcc3E6LsDFaFNAigiHMQgLMAPb0IxL8Cj2ogENmI/3cIdMDUpRglqMRBFq8QO8j2aMxxXoxJ3Yjl9gDBpwC15SQIoIOZyKD3ASVmApurEQz2My/oaxeAAb8DJWoRfT8BxmohGb8U0sRikqsAErsA2jcTfmoUMBKSLkcDlGow/fw2OoQxWWYzqewg2YgGvRiDa8g6F4FediJV6RGYazMQbrsFlmEcZhCT5SQIoIRzASt+PLuAa70Icb0Y12TEUzTkE1luI3qEYPtuGvqMcytKMU+1GDn+JetKAEc3EFluBVBaSIkMNNqMBPUInBmI1JeBznohln4DTcgx/htyjHmWjBD9GILQ6pwgtow2rsxWzMxnewSQEpIuTQgO/jaezCW6jBDNyG+XgMPTgHr2EmnkExxuFtTMTvsB2jMRgluBOn4H5sxIX4BmahSwEpIuQwDNPQiVaZOfg2nsEU/AnrZb6OWmxFJT7BRTgOD2EH5mMTunAvhuIg7sJeXIOleFgBKSIcRjH6FXY9zsKDWIS78CyORz2+ggPYgU+wGCOxCpehFmtwB+qQ8DWsQx0m4Hn8BXvwtv+QIkIOJ2AXitEvMx1V2IUL0YSXZC7HOWjBNgxBGXZiOC7GKGzEFozAFnyMMehEK/owBKXYix7/liJCDmXY57PKcRD7fFYZluMCLEATxuI8jEMHtmM3OrEMI9CM3+MdfOQIUkQ4BsZiKv6BU1GME/AxWvAuilGEKRiMzWiT06c42HzU9PHzwwAAAABJRU5ErkJggg==" alt="Solo Leveling Logo" class="h-7 w-auto object-contain select-none drop-shadow">
+            </div>
+
+            <!-- Nav Links: Home | Characters | Help -->
+            <div class="flex items-center gap-5 sm:gap-8 text-xs sm:text-[13px] font-semibold tracking-wide text-white/90">
+              <button type="button" data-nav="home" class="hover:text-sky-300 transition">Home</button>
+              <button type="button" data-nav="characters" class="hover:text-sky-300 transition">Characters</button>
+              <button type="button" data-nav="help" class="hover:text-sky-300 transition">Help</button>
+            </div>
+          </div>
+
+          <!-- Right Nav: Sign Up + Search Pill -->
+          <div class="flex items-center gap-4 sm:gap-5">
+            <button type="button" id="btnNavSignUp" class="text-xs sm:text-[13px] font-semibold text-white/95 hover:text-sky-300 transition">
+              Sign Up
+            </button>
+            <div class="relative flex items-center">
+              <svg class="w-3 h-3 text-white/60 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle><path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input type="text" id="inputCardSearch" placeholder="Search Here..." aria-label="Search Shadow Card sections" class="w-32 sm:w-40 rounded-full bg-black/35 hover:bg-black/45 focus:bg-black/55 border border-white/10 focus:border-sky-400/50 pl-8 pr-3 py-1 text-[11px] text-white placeholder-white/45 outline-none transition">
+            </div>
+          </div>
+        </nav>
+
+        <!-- Center-Right Pop-Out Character Cutout (Head extends above the top card border!) -->
+        <div id="popoutWrapperSung" class="char-popout-wrapper h-[545px] sm:h-[565px]">
+          <img id="imgCharSung" src="data:image/webp;base64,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" alt="Shadow Monarch Character Cutout" class="h-full w-auto max-w-none object-contain select-none transition-all duration-300 drop-shadow-[0_16px_32px_rgba(0,0,0,0.75)]" style="transform: translate(0px, 0px) scale(1, 1); filter: hue-rotate(-2deg) brightness(70%) contrast(117%) drop-shadow(rgba(56, 189, 248, 0.9) 0px 0px 45px) drop-shadow(rgba(0, 0, 0, 0.7) 0px 12px 24px);">
+        </div>
+
+        <!-- Middle Grid: Left Dynamic Content Column + Right Vertical Section Rail -->
+        <div class="relative z-30 my-auto pt-6 pb-2 grid grid-cols-12 gap-4 items-center">
+
+          <!-- Left Column -->
+          <div class="col-span-8 sm:col-span-6 pl-2 sm:pl-6">
+            <!-- S RANK Badge -->
+            <div class="flex items-baseline mb-1">
+              <span id="sungRankLetter" class="s-rank-glyph">SSS</span>
+              <span id="sungRankWord" class="rank-label">RANK</span>
+            </div>
+
+            <!-- Subtitle / A.K.A -->
+            <p id="sungAka" class="text-[11px] sm:text-xs font-medium tracking-wider text-white/85 mb-0.5">Graphic Designer ; Developer ; Entreprenuer</p>
+
+            <!-- Character / Portfolio Owner Name -->
+            <h1 id="sungName" class="font-['Montserrat'] text-2xl sm:text-[31px] font-extrabold tracking-wide text-white uppercase leading-tight">NAVEEN</h1>
+
+            <!-- Korean / Role Sub-label -->
+            <p id="sungSubName" class="font-['Noto_Sans_KR'] text-sm sm:text-base font-medium text-white/90 mb-5">(나빈)</p>
+
+            <!-- Dynamic Section Body (Changes when clicking Right Rail items) -->
+            <div id="sungDynamicPanel" class="min-h-[165px] max-h-[210px] overflow-y-auto custom-scroll pr-2 text-[11.5px] sm:text-[12.2px] leading-[1.55] text-white/85 space-y-3 panel-animate"></div>
+          </div>
+
+          <!-- Center spacer for Character Cutout -->
+          <div class="hidden sm:block sm:col-span-3"></div>
+
+          <!-- Right Column: Vertical Section Menu Rail -->
+          <div class="col-span-4 sm:col-span-3 flex flex-col items-end justify-center space-y-1 pr-1 sm:pr-2" id="sungRailContainer"></div>
+
+        </div>
+
+        <!-- Protected Admin-Only Control Bar (Strictly hidden from all viewers until Admin Passcode is unlocked) -->
+        <div id="adminToolbar" class="admin-only-tools relative z-30 flex-wrap items-center justify-between gap-2 pt-2 mt-1 border-t border-sky-400/25">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Admin Unlocked
+            </span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-sky-400/40 px-3 py-1 text-[10px] font-semibold text-sky-300 backdrop-blur-sm transition">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+              <span>Upload My Image</span>
+              <input type="file" accept="image/*" id="cardDirectUpload" class="hidden">
+            </label>
+            <button type="button" id="btnCardAdjustChar" class="rounded-full bg-black/60 hover:bg-black/80 border border-purple-400/40 px-3 py-1 text-[10px] font-semibold text-purple-300 backdrop-blur-sm transition">
+              Character Studio
+            </button>
+            <button type="button" id="btnOpenCustomizer" class="rounded-full bg-black/60 hover:bg-black/80 border border-amber-400/40 px-3 py-1 text-[10px] font-semibold text-amber-300 backdrop-blur-sm transition">
+              Edit My Text
+            </button>
+            <button type="button" id="btnToggleLoreMode" class="rounded-full bg-black/60 hover:bg-black/80 border border-white/20 px-3 py-1 text-[10px] font-semibold text-white/85 backdrop-blur-sm transition">
+              <span id="loreToggleLabel">Switch to Dev Bio</span>
+            </button>
+            <button type="button" id="btnPublishGoogleSites" class="rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/50 px-3 py-1 text-[10px] font-bold text-emerald-200 backdrop-blur-sm transition" title="Copy updated HTML code to paste into Google Sites Embed Code">
+              📋 Copy for Google Sites
+            </button>
+            <button type="button" id="btnExportSite" class="rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/50 px-3 py-1 text-[10px] font-bold text-sky-200 backdrop-blur-sm transition" title="Download standalone HTML with your edits baked in for hosting">
+              ⬇ Export Published HTML
+            </button>
+          </div>
+          <button type="button" id="btnLockAdmin" class="rounded-full bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/40 px-3 py-1 text-[10px] font-bold text-rose-200 transition">
+            🔒 Lock Admin (Viewer Mode)
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 0: CHARACTER CUSTOMIZER STUDIO (UPLOAD PHOTO, POSE, AURA, FX)   -->
+  <!-- ===================================================================== -->
+  <div id="modalCharStudio" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-3xl rounded-2xl bg-slate-900/95 border border-purple-400/35 p-6 text-white shadow-[0_0_60px_rgba(139,92,246,0.28)] max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-purple-300">Shadow Monarch Appearance Studio</span>
+          <h3 class="text-lg font-extrabold">Upload Your Image &amp; Customize Character</h3>
+        </div>
+        <button type="button" id="btnCloseCharStudio" class="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-white/80 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Left Column: Live Mini Character Preview & Upload Controls -->
+        <div class="md:col-span-5 flex flex-col justify-between rounded-xl bg-black/45 border border-white/15 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">Live Cutout Preview</span>
+            <button type="button" id="btnRestoreDefaultChar" class="rounded-md bg-white/10 hover:bg-white/20 border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-sky-300 transition">
+              Restore Sung Jin-Woo
+            </button>
+          </div>
+
+          <!-- Preview Stage -->
+          <div id="studioPreviewStage" class="relative h-64 w-full rounded-xl overflow-hidden flex items-end justify-center border border-white/10 card-sung">
+            <img id="studioPreviewImg" src="" alt="Character Studio Preview" class="h-56 w-auto object-contain transition-all duration-200 select-none">
+            <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between px-2 py-1 rounded bg-black/55 backdrop-blur-sm text-[10px] text-white/80">
+              <span>Shadow Card Preview</span>
+              <span id="studioScaleLabel">Scale: 100%</span>
+            </div>
+          </div>
+
+          <!-- Upload Your Own Character / Avatar Image -->
+          <div class="space-y-2 pt-1 border-t border-white/10">
+            <label class="block text-[11px] font-semibold text-amber-300">Upload Your Own Image / Photo</label>
+            <label class="flex flex-col items-center justify-center gap-1 w-full cursor-pointer rounded-xl bg-purple-500/25 hover:bg-purple-500/35 border-2 border-dashed border-purple-300/60 px-3 py-3 text-xs font-bold text-white transition shadow-inner">
+              <div class="flex items-center gap-2 text-purple-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                <span>Choose Your Photo / PNG Cutout</span>
+              </div>
+              <span class="text-[10px] font-normal text-white/65">Supports transparent PNG, WebP, or JPG portrait</span>
+              <input type="file" id="inputCharUpload" accept="image/*" class="hidden">
+            </label>
+            <div class="space-y-1.5 pt-1">
+              <label class="flex items-center justify-between text-[11px] text-white/85 cursor-pointer">
+                <span class="flex items-center gap-1.5">
+                  <input type="checkbox" id="chkAutoRemoveBg" class="rounded accent-purple-400">
+                  <span>Auto-cutout solid background (for JPGs)</span>
+                </span>
+                <span id="valBgTol" class="text-[10px] font-bold text-purple-300">Tol: 42</span>
+              </label>
+              <input type="range" id="rngBgTol" min="10" max="95" value="42" class="w-full accent-purple-400" title="Background removal sensitivity">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sliders for Pose, Scale, Mana Aura, Grading & Card Theme -->
+        <div class="md:col-span-7 space-y-4">
+
+          <!-- Pose & Placement Box -->
+          <div class="rounded-xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Pose, Scale &amp; Pop-Out Position</h4>
+              <label class="flex items-center gap-1.5 text-xs text-white/85 cursor-pointer">
+                <input type="checkbox" id="chkCharFlip" class="rounded accent-amber-400">
+                <span>Mirror / Flip Pose Horizontally</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Character Scale</span>
+                  <span id="valCharScale" class="font-bold text-amber-300">100%</span>
+                </div>
+                <input type="range" id="rngCharScale" min="75" max="130" value="100" class="w-full accent-amber-400">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Horizontal (X)</span>
+                  <span id="valCharX" class="font-bold text-amber-300">0px</span>
+                </div>
+                <input type="range" id="rngCharX" min="-120" max="120" value="0" class="w-full accent-amber-400">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Vertical (Y)</span>
+                  <span id="valCharY" class="font-bold text-amber-300">0px</span>
+                </div>
+                <input type="range" id="rngCharY" min="-50" max="50" value="0" class="w-full accent-amber-400">
+              </div>
+            </div>
+          </div>
+
+          <!-- Mana Aura & Color Grading Box -->
+          <div class="rounded-xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300">Hunter Mana Aura &amp; Color Grading</h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-white/75 mb-1">Mana Aura Glow Preset</label>
+                <select id="selCharAura" class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white outline-none focus:border-purple-400">
+                  <option value="default">Default Cutout Shadow</option>
+                  <option value="shadow">Shadow Monarch Violet-Blue Aura</option>
+                  <option value="cyan">Ruler's Authority Cyan Aura</option>
+                  <option value="crimson">Bloodlust Crimson Berserker Aura</option>
+                  <option value="gold">Valkyrie Golden Mana Aura</option>
+                  <option value="emerald">Wind Spirit Emerald Aura</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Aura Glow Intensity</span>
+                  <span id="valAuraStrength" class="font-bold text-purple-300">24px</span>
+                </div>
+                <input type="range" id="rngAuraStrength" min="0" max="45" value="24" class="w-full accent-purple-400">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Hue Shift</span>
+                  <span id="valCharHue" class="font-bold text-purple-300">0°</span>
+                </div>
+                <input type="range" id="rngCharHue" min="-180" max="180" value="0" class="w-full accent-purple-400">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Brightness</span>
+                  <span id="valCharBright" class="font-bold text-purple-300">100%</span>
+                </div>
+                <input type="range" id="rngCharBright" min="70" max="140" value="100" class="w-full accent-purple-400">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-white/75">Contrast</span>
+                  <span id="valCharContrast" class="font-bold text-purple-300">100%</span>
+                </div>
+                <input type="range" id="rngCharContrast" min="80" max="145" value="100" class="w-full accent-purple-400">
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Backdrop Theme & Particle Engine Box -->
+          <div class="rounded-xl bg-white/5 border border-white/10 p-4 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300">Shadow Card Theme &amp; Particle Effect</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-white/75 mb-1">Card Background Theme</label>
+                <select id="selCardTheme" class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white outline-none focus:border-sky-400">
+                  <option value="card-sung">Shadow Indigo (Default)</option>
+                  <option value="card-theme-violet">Abyssal Violet Monarch</option>
+                  <option value="card-theme-obsidian">Cyber Slate Obsidian</option>
+                  <option value="card-theme-crimson">Crimson Red Gate</option>
+                  <option value="card-theme-emerald">Emerald Forest Dungeon</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-white/75 mb-1">Particle Effect Style</label>
+                <select id="selParticleType" class="w-full rounded-lg bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white outline-none focus:border-sky-400">
+                  <option value="embers">Fiery Rising Embers (Default)</option>
+                  <option value="shadow">Shadow Monarch Mana Orbs</option>
+                  <option value="sparks">Golden S-Rank Sparks</option>
+                  <option value="petals">Crimson Blossom Petals</option>
+                  <option value="none">Disable Particles</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Studio Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" id="btnResetCharStudio" class="rounded-lg bg-white/10 hover:bg-white/15 px-3.5 py-2 text-xs font-semibold text-white/80 transition">
+              Reset Character Settings
+            </button>
+            <button type="button" id="btnSaveCharStudio" class="rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-bold px-5 py-2 text-xs shadow-lg transition">
+              Save &amp; Apply Character Setup
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CUSTOMIZE MY PORTFOLIO TEXT MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="modalCustomizer" class="fixed inset-0 z-50 items-center justify-center bg-black/75 backdrop-blur-sm p-4 hidden">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-slate-900/95 border border-white/20 p-6 text-white shadow-2xl max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400">System Configuration</span>
+          <h3 class="text-lg font-bold">Customize Your Shadow Card Text</h3>
+        </div>
+        <button type="button" id="btnCloseCustomizer" class="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-white/80 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Admin Editor Category Switcher -->
+      <div class="flex flex-wrap gap-1.5 mb-4 border-b border-white/10 pb-3">
+        <button type="button" data-admin-tab="profile" class="rounded-lg px-3 py-1.5 text-xs font-semibold bg-white/10 text-white/80 hover:text-white transition">1. Profile &amp; Bio</button>
+        <button type="button" data-admin-tab="experiences" class="rounded-lg px-3 py-1.5 text-xs font-semibold bg-white/10 text-white/80 hover:text-white transition">2. Experiences</button>
+        <button type="button" data-admin-tab="achievements" class="rounded-lg px-3 py-1.5 text-xs font-semibold bg-white/10 text-white/80 hover:text-white transition">3. Achievements</button>
+        <button type="button" data-admin-tab="contact" class="rounded-lg px-3 py-1.5 text-xs font-semibold bg-white/10 text-white/80 hover:text-white transition">4. Contact Me</button>
+        <button type="button" data-admin-tab="skills" class="rounded-lg px-3 py-1.5 text-xs font-semibold bg-white/10 text-white/80 hover:text-white transition">5. Affiliation &amp; Skills</button>
+        <button type="button" data-admin-tab="work" class="rounded-lg px-3 py-1.5 text-xs font-bold bg-sky-400 text-slate-950 transition">6. Work</button>
+      </div>
+
+      <form id="formCustomizer" class="space-y-4">
+        <!-- TAB 1: PROFILE & BIO -->
+        <div id="adminTabProfile" class="rounded-xl bg-indigo-950/40 border border-sky-400/25 p-4 space-y-3 hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-white/70 mb-1">Your Name</label>
+              <input type="text" id="inputSungName" class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-1.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-white/70 mb-1">A.K.A. Role Title</label>
+              <input type="text" id="inputSungAka" class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-1.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-white/70 mb-1">Sub-Label / Hangul</label>
+              <input type="text" id="inputSungSub" class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-1.5 text-xs text-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-white/70 mb-1">About Paragraph 1</label>
+            <textarea id="inputSungBio1" rows="3" class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-1.5 text-xs text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-[11px] text-white/70 mb-1">About Paragraph 2</label>
+            <textarea id="inputSungBio2" rows="3" class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-1.5 text-xs text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-white/70 mb-1">Rank Badge Letter (e.g. S, SS, EX)</label>
+              <input type="text" id="inputRankLetter" maxlength="3" class="w-full rounded-lg bg-black/40 border border-white/15 px-3 py-1.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] text-amber-300 mb-1">Admin Unlock Passcode (Visible to Admin)</label>
+              <input type="text" id="inputAdminPasscode" placeholder="Default: monarch" class="w-full rounded-lg bg-black/40 border border-amber-400/30 px-3 py-1.5 text-xs text-white font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EXPERIENCES MANAGER (Add / Edit / Delete Unlimited) -->
+        <div id="adminTabExperiences" class="rounded-xl bg-indigo-950/40 border border-sky-400/25 p-4 space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300">Manage Experiences</h4>
+              <p class="text-[11px] text-white/65">Add as many work experiences, internships, or roles as you want.</p>
+            </div>
+            <button type="button" id="btnAddExperience" class="rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-3 py-1.5 text-xs transition">
+              + Add Experience
+            </button>
+          </div>
+          <div id="adminExperiencesList" class="space-y-3 max-h-[42vh] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- TAB 2B: WORK / PORTFOLIO SHOWCASE MANAGER (Pictures, Text, Links) -->
+        <div id="adminTabWork" class="rounded-xl bg-indigo-950/40 border border-sky-400/25 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-300">Manage My Work (Pictures, Text &amp; Links)</h4>
+              <p class="text-[11px] text-white/65">Upload project screenshots/pictures, write descriptions, and attach live or repo links.</p>
+            </div>
+            <button type="button" id="btnAddWorkItem" class="rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold px-3 py-1.5 text-xs transition">
+              + Add Work
+            </button>
+          </div>
+          <div id="adminWorkList" class="space-y-3 max-h-[44vh] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- TAB 3: ACHIEVEMENTS MANAGER (Add / Edit / Delete Unlimited) -->
+        <div id="adminTabAchievements" class="rounded-xl bg-indigo-950/40 border border-sky-400/25 p-4 space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Manage Achievements</h4>
+              <p class="text-[11px] text-white/65">Add awards, hackathons, certifications, projects, or milestones.</p>
+            </div>
+            <button type="button" id="btnAddAchievement" class="rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-3 py-1.5 text-xs transition">
+              + Add Achievement
+            </button>
+          </div>
+          <div id="adminAchievementsList" class="space-y-3 max-h-[42vh] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- TAB 4: CONTACT ME MANAGER (Phone, Email, LinkedIn, Instagram, etc. + Unlimited Custom Links) -->
+        <div id="adminTabContact" class="rounded-xl bg-indigo-950/40 border border-sky-400/25 p-4 space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Manage Contact Me Details</h4>
+              <p class="text-[11px] text-white/65">Edit your phone, email, LinkedIn, Instagram, or add custom social links.</p>
+            </div>
+            <button type="button" id="btnAddContactItem" class="rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-3 py-1.5 text-xs transition">
+              + Add Contact Field
+            </button>
+          </div>
+          <div id="adminContactList" class="space-y-2.5 max-h-[42vh] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- TAB 5: AFFILIATION & SKILLS MANAGER -->
+        <div id="adminTabSkills" class="rounded-xl bg-indigo-950/40 border border-sky-400/25 p-4 space-y-4 max-h-[48vh] overflow-y-auto custom-scroll pr-1 hidden">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300">Affiliations / Education</h4>
+              <button type="button" id="btnAddAffiliation" class="rounded bg-sky-400/20 hover:bg-sky-400/35 border border-sky-300/40 px-2.5 py-1 text-[11px] font-bold text-sky-200">+ Add Affiliation</button>
+            </div>
+            <div id="adminAffiliationsList" class="space-y-2"></div>
+          </div>
+          <div class="space-y-2 pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-purple-300">Skills</h4>
+              <button type="button" id="btnAddSkill" class="rounded bg-purple-400/20 hover:bg-purple-400/35 border border-purple-300/40 px-2.5 py-1 text-[11px] font-bold text-purple-200">+ Add Skill</button>
+            </div>
+            <div id="adminSkillsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/15">
+          <button type="button" id="btnResetDefaults" class="rounded-lg bg-white/10 hover:bg-white/15 px-3.5 py-2 text-xs font-medium text-white/80 transition">
+            Reset to Default
+          </button>
+          <button type="submit" class="rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-5 py-2 text-xs shadow-lg transition">
+            Apply &amp; Save Portfolio
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SYSTEM QUEST / CONTACT ("SIGN UP") MODAL                     -->
+  <!-- ===================================================================== -->
+  <div id="modalContact" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-md rounded-2xl bg-slate-950/95 border border-sky-400/40 p-6 text-white shadow-[0_0_50px_rgba(56,189,248,0.25)]">
+      <div class="flex items-center justify-between border-b border-sky-400/25 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/20 border border-sky-400 text-sky-300 text-xs font-bold">!</span>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky-300">System Notification // Guild Invite</h3>
+        </div>
+        <button type="button" id="btnCloseContact" class="rounded-lg bg-white/10 hover:bg-white/20 p-1 text-white/75 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-white/80 mb-4 leading-relaxed">
+        You have initiated an <strong class="text-amber-300">S-Rank Raid Collaboration Request</strong>. Leave your coordinates below to summon this developer for your next project or role.
+      </p>
+
+      <form id="formContact" class="space-y-3">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-sky-200/80 mb-1">Your Name / Guild Name</label>
+          <input type="text" id="contactName" required="" placeholder="e.g. Ahjin Guild / Tech Recruiter" class="w-full rounded-lg bg-slate-900 border border-sky-400/30 px-3 py-2 text-xs text-white outline-none focus:border-sky-400">
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-sky-200/80 mb-1">Comms Channel (Email)</label>
+          <input type="email" id="contactEmail" required="" placeholder="founder@guild.io" class="w-full rounded-lg bg-slate-900 border border-sky-400/30 px-3 py-2 text-xs text-white outline-none focus:border-sky-400">
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-sky-200/80 mb-1">Quest Rank / Scope</label>
+          <select id="contactScope" class="w-full rounded-lg bg-slate-900 border border-sky-400/30 px-3 py-2 text-xs text-white outline-none focus:border-sky-400">
+            <option value="S-Rank Full-Time Engineering Role">S-Rank Full-Time Engineering Role</option>
+            <option value="A-Rank Contract / Product Build">A-Rank Contract / Product Build</option>
+            <option value="UI/UX &amp; Interactive Design System">UI/UX &amp; Interactive Design System</option>
+            <option value="Open Source / Hackathon Party">Open Source / Hackathon Party</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-sky-200/80 mb-1">Mission Briefing</label>
+          <textarea id="contactMessage" rows="3" required="" placeholder="Describe the project timeline, tech stack, and goals..." class="w-full rounded-lg bg-slate-900 border border-sky-400/30 px-3 py-2 text-xs text-white outline-none focus:border-sky-400"></textarea>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-extrabold py-2.5 text-xs uppercase tracking-wider shadow-lg shadow-sky-500/25 transition">
+          Accept Quest &amp; Transmit Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SECRET ADMIN AUTHENTICATION GATE                             -->
+  <!-- ===================================================================== -->
+  <div id="modalAdminAuth" class="fixed inset-0 z-50 items-center justify-center bg-black/80 backdrop-blur-md p-4 hidden">
+    <div class="relative w-full max-w-sm rounded-2xl bg-slate-950/95 border border-purple-400/45 p-6 text-white shadow-[0_0_55px_rgba(139,92,246,0.3)]">
+      <div class="flex items-center justify-between border-b border-purple-400/25 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-purple-500/25 border border-purple-400 text-purple-300 text-xs font-bold">🔑</span>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-purple-300">System Admin Verification</h3>
+        </div>
+        <button type="button" id="btnCloseAdminAuth" class="rounded-lg bg-white/10 hover:bg-white/20 p-1 text-white/75 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-white/75 mb-4 leading-relaxed">
+        Enter your Shadow Monarch Admin Passcode to unlock image upload, character studio, and portfolio editing controls.
+      </p>
+
+      <form id="formAdminAuth" class="space-y-3">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-purple-200/80 mb-1">Admin Passcode</label>
+          <input type="password" id="inputAuthPass" required="" placeholder="Enter passcode (default: monarch)" class="w-full rounded-lg bg-slate-900 border border-purple-400/35 px-3 py-2 text-xs text-white outline-none focus:border-purple-400">
+          <p id="adminAuthError" class="hidden text-[11px] text-rose-400 font-semibold mt-1">Access Denied: Invalid Admin Passcode.</p>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-extrabold py-2.5 text-xs uppercase tracking-wider shadow-lg shadow-purple-500/25 transition">
+          Unlock Admin Controls
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: WORK IMAGE & PROJECT LIGHTBOX PREVIEW                        -->
+  <!-- ===================================================================== -->
+  <div id="modalWorkLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-slate-950/95 border border-sky-400/35 p-5 text-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
+        <div>
+          <span id="lightboxWorkTag" class="text-[10px] font-bold uppercase tracking-widest text-sky-400">PROJECT SHOWCASE</span>
+          <h3 id="lightboxWorkTitle" class="text-base font-extrabold text-white">Work Title</h3>
+        </div>
+        <button type="button" id="btnCloseWorkLightbox" class="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-white/75 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="lightboxImgWrap" class="w-full max-h-[55vh] overflow-hidden rounded-xl bg-black/60 border border-white/10 flex items-center justify-center mb-3">
+        <img id="lightboxWorkImg" src="" alt="Work Preview" class="max-h-[55vh] w-auto object-contain">
+      </div>
+      <p id="lightboxWorkDesc" class="text-xs text-white/80 leading-relaxed whitespace-pre-line mb-4"></p>
+      <div class="flex items-center justify-end gap-2">
+        <a id="lightboxWorkLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-4 py-2 text-xs transition">
+          Open Project Link ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: PUBLISH TO GOOGLE SITES / COPY BAKED HTML                    -->
+  <!-- ===================================================================== -->
+  <div id="modalPublishCode" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-slate-950/95 border border-emerald-400/40 p-6 text-white shadow-[0_0_55px_rgba(16,185,129,0.25)]">
+      <div class="flex items-center justify-between border-b border-emerald-400/25 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Publish Changes to All Viewers</span>
+          <h3 class="text-base font-extrabold text-white">Updated HTML Code for Google Sites</h3>
+        </div>
+        <button type="button" id="btnClosePublishModal" class="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-white/75 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-emerald-950/40 border border-emerald-400/25 p-3 mb-3 text-[11.5px] text-white/85 space-y-1 leading-relaxed">
+        <p><strong class="text-emerald-300">Why this step is required:</strong> Browser edits only save on your own device until you paste the updated HTML into Google Sites.</p>
+        <p><strong>1.</strong> Click <strong>Copy All HTML Code</strong> below (your uploaded image, text, experiences, work, achievements &amp; contact info are permanently baked in, with Admin Mode locked).</p>
+        <p><strong>2.</strong> In <strong>Google Sites</strong>, edit your Embed box (<strong>Insert → Embed → Embed code</strong>), delete the old code, paste this new code, click <strong>Save</strong>, and click <strong>Publish</strong>.</p>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-white/70 mb-1.5">
+        <span>Self-contained HTML (Admin Mode locked for viewers)</span>
+        <span id="lblPublishedSize" class="font-bold text-emerald-300">Size: -- KB</span>
+      </div>
+      <textarea id="txtPublishedHtml" readonly="" rows="7" class="w-full rounded-xl bg-black/60 border border-white/15 p-3 font-mono text-[10px] text-emerald-200/90 outline-none custom-scroll mb-4"></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" id="btnModalDownloadHtml" class="rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/40 px-4 py-2 text-xs font-bold text-sky-200 transition">
+          ⬇ Download index.html
+        </button>
+        <button type="button" id="btnCopyPublishedHtml" class="rounded-lg bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-extrabold px-5 py-2 text-xs shadow-lg transition">
+          📋 Copy All HTML Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="systemToast" class="fixed bottom-5 right-5 z-50 rounded-xl bg-slate-950/95 border border-sky-400/50 px-4 py-3 text-xs font-semibold text-white shadow-2xl items-center gap-2.5 hidden">
+    <span class="h-2 w-2 rounded-full bg-sky-400 animate-ping"></span>
+    <span id="systemToastText">All portfolio sections &amp; contact details saved!</span>
+  </div>
+
+  <script id="appMainScript">
+    const RAIL_SECTIONS = [
+      'ABOUT',
+      'AFFILIATION',
+      'STATUS',
+      'EXPERIENCES',
+      'WORK',
+      'SKILLS',
+      'ACHIEVEMENTS',
+      'CONTACT ME'
+    ];
+
+    /*__PORTFOLIO_STATE_START__*/
+    const DEFAULT_STATE = {
+  "publishedAt": 1797084160980,
+  "isAdmin": false,
+  "adminPasscode": "Monarch's Domain",
+  "mode": "original",
+  "activeTab": "ABOUT",
+  "bonusStats": {
+    "arch": 99,
+    "backend": 97,
+    "ai": 96,
+    "devops": 95,
+    "points": 5
+  },
+  "charConfig": {
+    "preset": "sung",
+    "customDataUrl": null,
+    "scale": 100,
+    "offsetX": 0,
+    "offsetY": 0,
+    "flipX": false,
+    "aura": "cyan",
+    "auraStrength": 45,
+    "hue": -2,
+    "brightness": 70,
+    "contrast": 117,
+    "cardTheme": "card-theme-obsidian",
+    "particleType": "embers"
+  },
+  "customProfile": {
+    "rankLetter": "SSS",
+    "name": "NAVEEN",
+    "aka": "Graphic Designer ; Developer ; Entreprenuer",
+    "sub": "(나빈)",
+    "portfolioBio1": "Naveen (나빈)\nStarting with curiosity and leveling up through real-world execution—I combine software development, AI experimentation, and high-stakes organizing to turn ambitious ideas into tangible outcomes.",
+    "portfolioBio2": "Naveen secret quest \"No waiting on the sidelines\"—whether fine-tuning models, building web apps, or rallying teams and raising ₹11 lakhs for an event, every challenge is a chance to push the rank higher and ship something real.",
+    "originalBio1": "Naveen (나빈)\nStarting with curiosity and leveling up through real-world execution—I combine software development, AI experimentation, and high-stakes organizing to turn ambitious ideas into tangible outcomes.",
+    "originalBio2": "Naveen secret quest \"No waiting on the sidelines\"—whether fine-tuning models, building web apps, or rallying teams and raising ₹11 lakhs for an event, every challenge is a chance to push the rank higher and ship something real."
+  },
+  "sections": {
+    "affiliations": [
+      {
+        "role": "B.Tech / Computer Science & Engineering",
+        "org": "Avanthi Institute Of Engineering & Technology",
+        "period": "2021 — 2025",
+        "desc": "Focused on Distributed Systems, AI Engineering, and Full-Stack Architecture."
+      },
+      {
+        "role": "Intermediate Education",
+        "org": "Narayana Institute",
+        "period": "2019 — 2021",
+        "desc": "Focused On Career Growth with Education."
+      },
+      {
+        "role": "Elementry - High School",
+        "org": "St. Francis de Sales High School",
+        "period": "2007 — 2019",
+        "desc": "Key Focus on Knowing about the Tranforming World with main concentration on Skills Development"
+      }
+    ],
+    "experiences": [
+      {
+        "role": "Organizer & Lead",
+        "company": "Street Cause GOLD",
+        "period": "AUG 2026 — OCT 2026",
+        "desc": "Led a 5-person team to organize Dandiya Mahotsav 2k26, securing 2 sponsors and 6 partners while raising ₹11 lakhs from concept to event day."
+      },
+      {
+        "role": "Digital Media & PR Head",
+        "company": "Street Cause GOLD",
+        "period": "2025 — PRESENT",
+        "desc": "Creating Designs and Branding about the Projects through Social Media and Getting Barnds For Collaborations."
+      },
+      {
+        "role": "Team Lead",
+        "company": "Viral Fission",
+        "period": "2023 — 2026",
+        "desc": "Building Highly Interactive Community where Youth Comes out Try New Brands and Make New Friends; I was Able to Activate the City by Making out 200+ Active Ambassadors for VF-South Zone Community."
+      }
+    ],
+    "works": [
+      {
+        "title": "AgroSmart — AI Crop & Farm Management Platform",
+        "tag": "PYTHON • DJANGO • REACT",
+        "link": "https://github.com",
+        "image": "",
+        "desc": "Full-stack smart agriculture platform providing real-time crop analytics, weather-driven irrigation insights, and farmer dashboards."
+      },
+      {
+        "title": "Multilingual Meeting Transcription Extension",
+        "tag": "CHROME EXTENSION • AI",
+        "link": "https://github.com",
+        "image": "",
+        "desc": "Real-time meeting transcription and summarization tool supporting seamless Telugu, Hindi, and English code-switching."
+      }
+    ],
+    "skills": [
+      {
+        "name": "Graphic Designing & Video Editing - Canva, CapCut, Snapseed, PhotoCraft",
+        "level": "Lv. 9",
+        "type": "MONARCH"
+      },
+      {
+        "name": "Backend & Systems (Python / Rust / Go / SQL)",
+        "level": "Lv. 7",
+        "type": "MONARCH"
+      },
+      {
+        "name": "Cloud & DevOps (Docker / Kubernetes / CI-CD)",
+        "level": "Lv. 9",
+        "type": "ACTIVE"
+      },
+      {
+        "name": "AI & Machine Learning (LLM Agents / RAG / PyTorch)",
+        "level": "Lv. 7",
+        "type": "PASSIVE"
+      },
+      {
+        "name": "Google Cloud Platform - Cloud Storage",
+        "level": "Lv. MAX",
+        "type": "MONARCH"
+      },
+      {
+        "name": "BigQuery - GCP",
+        "level": "Lv. MAX",
+        "type": "ACTIVE"
+      },
+      {
+        "name": "Pub/Sub",
+        "level": "Lv. 7",
+        "type": "ACTIVE"
+      },
+      {
+        "name": "Cloud Computing",
+        "level": "Lv. 9",
+        "type": "ACTIVE"
+      },
+      {
+        "name": "Identity And Access Management - (IAM)",
+        "level": "Lv. MAX",
+        "type": "ACTIVE"
+      },
+      {
+        "name": "System Monitoring / Cloud Run / Cloud Security / Compute Engine",
+        "level": "Lv. MAX",
+        "type": "ACTIVE"
+      },
+      {
+        "name": "Full-Stack Web (React / Next.js / TypeScript / Node.js)",
+        "level": "Lv. 5",
+        "type": "ACTIVE"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "1st Place — National S-Rank Hackathon Winner",
+        "badge": "GOLD MEDAL",
+        "issuer": "Korea Tech Guild",
+        "desc": "Built an autonomous code-security and real-time telemetry platform in 36 hours."
+      },
+      {
+        "title": "Open Source Contributor & Creator",
+        "badge": "2.5k+ STARS",
+        "issuer": "GitHub Global",
+        "desc": "Published high-performance developer tools and UI component libraries."
+      },
+      {
+        "title": "AWS & Cloud Architecture Certified",
+        "badge": "S-RANK CERT",
+        "issuer": "Cloud Academy",
+        "desc": "Recognized for designing fault-tolerant, auto-scaling cloud infrastructure."
+      }
+    ],
+    "contacts": [
+      {
+        "label": "Phone",
+        "value": "+91 9110760631",
+        "link": ""
+      },
+      {
+        "label": "Email",
+        "value": "naveencherry257@gmail.com",
+        "link": ""
+      },
+      {
+        "label": "LinkedIn",
+        "value": "Naveen Reddy",
+        "link": "https://www.linkedin.com/in/naveen-reddy-611221255/"
+      },
+      {
+        "label": "Instagram",
+        "value": "@felixfelicis009",
+        "link": "https://www.instagram.com/felixfelicis009/"
+      },
+      {
+        "label": "GitHub",
+        "value": "FelixFelicis468-014 (Naveen Reddy)",
+        "link": "https://github.com/FelixFelicis468-014"
+      },
+      {
+        "label": "Credly",
+        "value": "Naveen Reddy",
+        "link": "https://www.credly.com/users/shadow-mr"
+      }
+    ]
+  }
+};
+    /*__PORTFOLIO_STATE_END__*/
+
+    let BUILTIN_SUNG_SRC = '';
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    try {
+      const saved = localStorage.getItem('solo_shadow_only_v4');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        const publishedAt = Number(DEFAULT_STATE.publishedAt) || 0;
+        const savedAt = Number(parsed.savedAt) || 0;
+        // Only apply localStorage draft if it is newer than the baked-in published HTML
+        if (savedAt >= publishedAt) {
+          state.customProfile = Object.assign({}, DEFAULT_STATE.customProfile, parsed.customProfile || {});
+          state.charConfig = Object.assign({}, DEFAULT_STATE.charConfig, parsed.charConfig || {});
+          if (parsed.sections) {
+            state.sections = Object.assign({}, DEFAULT_STATE.sections, parsed.sections);
+            if (!Array.isArray(state.sections.works)) {
+              state.sections.works = JSON.parse(JSON.stringify(DEFAULT_STATE.sections.works));
+            }
+          }
+          if (parsed.bonusStats) {
+            state.bonusStats = Object.assign({}, DEFAULT_STATE.bonusStats, parsed.bonusStats);
+          }
+          if (parsed.mode) state.mode = parsed.mode;
+          if (parsed.adminPasscode) state.adminPasscode = parsed.adminPasscode;
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('solo_shadow_only_v4', JSON.stringify({
+          savedAt: Date.now(),
+          adminPasscode: state.adminPasscode,
+          mode: state.mode,
+          bonusStats: state.bonusStats,
+          customProfile: state.customProfile,
+          charConfig: state.charConfig,
+          sections: state.sections
+        }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('systemToast');
+      const text = document.getElementById('systemToastText');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderCardHeaderAndRail() {
+      const prof = state.customProfile;
+      document.getElementById('sungRankLetter').textContent = prof.rankLetter || 'S';
+      document.getElementById('sungAka').textContent = prof.aka;
+      document.getElementById('sungName').textContent = prof.name;
+      document.getElementById('sungSubName').textContent = prof.sub;
+
+      const railEl = document.getElementById('sungRailContainer');
+      railEl.innerHTML = '';
+
+      RAIL_SECTIONS.forEach((sec) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = sec === state.activeTab;
+        btn.className = 'rail-item ' + (isActive ? 'active' : 'inactive');
+        btn.textContent = sec;
+        btn.addEventListener('click', () => {
+          state.activeTab = sec;
+          renderCardHeaderAndRail();
+          renderCardPanel();
+        });
+        railEl.appendChild(btn);
+      });
+    }
+
+    function renderCardPanel() {
+      const panel = document.getElementById('sungDynamicPanel');
+      const activeSection = state.activeTab;
+      const prof = state.customProfile;
+
+      panel.classList.remove('panel-animate');
+      void panel.offsetWidth;
+      panel.classList.add('panel-animate');
+
+      if (activeSection === 'ABOUT') {
+        const p1 = state.mode === 'original' ? prof.originalBio1 : prof.portfolioBio1;
+        const p2 = state.mode === 'original' ? prof.originalBio2 : prof.portfolioBio2;
+        panel.innerHTML = `
+          <p class="whitespace-pre-line">${escapeHtml(p1)}</p>
+          <p class="whitespace-pre-line">${escapeHtml(p2)}</p>
+        `;
+        return;
+      }
+
+      if (activeSection === 'STATUS') {
+        const s = state.bonusStats;
+        const bars = [
+          { key: 'arch', label: 'STR // Distributed Systems', val: s.arch },
+          { key: 'backend', label: 'AGI // Rust / Go / APIs', val: s.backend },
+          { key: 'ai', label: 'INT // AI Agents & RAG', val: s.ai },
+          { key: 'devops', label: 'VIT // Cloud & K8s SLA', val: s.devops }
+        ];
+
+        panel.innerHTML = `
+          <div class="rounded-xl bg-black/35 border border-white/15 p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">SYSTEM STATUS // LV. 99</span>
+              ${state.isAdmin ? `<span class="text-[10px] font-semibold text-white/80">Admin Points: <strong class="text-sky-300">${s.points}</strong></span>` : `<span class="text-[10px] font-semibold text-emerald-300">S-RANK VERIFIED</span>`}
+            </div>
+            <div class="space-y-1.5">
+              ${bars.map(b => `
+                <div>
+                  <div class="flex justify-between text-[10.5px] mb-0.5">
+                    <span class="font-medium text-white/90">${b.label}</span>
+                    <span class="font-bold text-sky-300 flex items-center gap-1.5">
+                      ${b.val}/100
+                      ${state.isAdmin && s.points > 0 && b.val < 100 ? `<button type="button" data-stat-key="${b.key}" class="inline-flex h-4 w-4 items-center justify-center rounded bg-white/15 hover:bg-white/30 text-[10px] text-white font-bold" title="Allocate +1 Stat Point">+</button>` : ''}
+                    </span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full rounded-full bg-sky-400 transition-all duration-300" style="width: ${Math.min(100, b.val)}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        if (state.isAdmin) {
+          panel.querySelectorAll('[data-stat-key]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const sKey = btn.getAttribute('data-stat-key');
+              if (state.bonusStats.points > 0 && state.bonusStats[sKey] < 100) {
+                state.bonusStats[sKey] += 1;
+                state.bonusStats.points -= 1;
+                saveState();
+                renderCardPanel();
+                showToast('Stat point allocated!');
+              }
+            });
+          });
+        }
+        return;
+      }
+
+      if (activeSection === 'AFFILIATION') {
+        const items = state.sections.affiliations || [];
+        const adminHeader = state.isAdmin
+          ? `<div class="flex justify-end mb-1"><button type="button" data-quick-edit="skills" class="rounded bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 px-2 py-0.5 text-[10px] font-bold text-sky-200">✎ Manage Affiliations</button></div>`
+          : '';
+        panel.innerHTML = adminHeader + (items.length ? items.map(item => `
+          <div class="rounded-lg bg-black/30 border border-white/10 p-2.5">
+            <div class="flex items-center justify-between text-[10.5px] text-sky-300 font-bold">
+              <span>${escapeHtml(item.org)}</span>
+              <span>${escapeHtml(item.period)}</span>
+            </div>
+            <div class="text-xs font-bold text-white mt-0.5">${escapeHtml(item.role)}</div>
+            <p class="text-[11px] text-white/75 mt-1 leading-snug">${escapeHtml(item.desc)}</p>
+          </div>
+        `).join('') : `<p class="text-xs text-white/50 italic">No affiliations listed yet.</p>`);
+        bindQuickEditButtons(panel);
+        return;
+      }
+
+      if (activeSection === 'EXPERIENCES') {
+        const items = state.sections.experiences || [];
+        const adminHeader = state.isAdmin
+          ? `<div class="flex justify-end mb-1"><button type="button" data-quick-edit="experiences" class="rounded bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 px-2 py-0.5 text-[10px] font-bold text-sky-200">+ Add / Edit Experiences</button></div>`
+          : '';
+        panel.innerHTML = adminHeader + (items.length ? items.map(item => `
+          <div class="rounded-lg bg-black/35 border border-white/12 p-2.5 hover:border-sky-300/40 transition">
+            <div class="flex items-center justify-between text-[10.5px] text-sky-300 font-bold">
+              <span>${escapeHtml(item.company)}</span>
+              <span>${escapeHtml(item.period)}</span>
+            </div>
+            <div class="text-xs font-bold text-white mt-0.5">${escapeHtml(item.role)}</div>
+            <p class="text-[11px] text-white/80 mt-1 leading-snug whitespace-pre-line">${escapeHtml(item.desc)}</p>
+          </div>
+        `).join('') : `<p class="text-xs text-white/50 italic">No experiences added yet.</p>`);
+        bindQuickEditButtons(panel);
+        return;
+      }
+
+      if (activeSection === 'WORK') {
+        const items = state.sections.works || [];
+        const adminHeader = state.isAdmin
+          ? `<div class="flex justify-end mb-1"><button type="button" data-quick-edit="work" class="rounded bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/40 px-2 py-0.5 text-[10px] font-bold text-cyan-200">+ Add / Edit Work</button></div>`
+          : '';
+        panel.innerHTML = adminHeader + (items.length ? items.map((wk, idx) => {
+          const hasImg = wk.image && wk.image.trim();
+          const hasLink = wk.link && wk.link.trim();
+          return `
+            <div class="rounded-xl bg-black/40 border border-white/15 p-2.5 hover:border-cyan-300/50 transition space-y-2">
+              ${hasImg ? `
+                <div class="relative group cursor-pointer overflow-hidden rounded-lg bg-black/60 border border-white/10 h-28 flex items-center justify-center" data-open-work-lightbox="${idx}">
+                  <img src="${escapeHtml(wk.image)}" alt="${escapeHtml(wk.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <span class="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-2 py-0.5 text-[9px] font-bold text-cyan-200 border border-white/15">🔍 View Full Image</span>
+                </div>
+              ` : ''}
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-white leading-snug">${escapeHtml(wk.title)}</div>
+                  ${wk.tag ? `<span class="inline-block text-[9.5px] font-bold uppercase tracking-wider text-cyan-300 mt-0.5">${escapeHtml(wk.tag)}</span>` : ''}
+                </div>
+                ${hasLink ? `<a href="${escapeHtml(wk.link)}" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-md bg-cyan-400/20 hover:bg-cyan-400/35 border border-cyan-300/40 px-2.5 py-1 text-[10px] font-bold text-cyan-200 transition">View Link ↗</a>` : ''}
+              </div>
+              <p class="text-[11px] text-white/80 leading-snug whitespace-pre-line">${escapeHtml(wk.desc)}</p>
+            </div>
+          `;
+        }).join('') : `<p class="text-xs text-white/50 italic">No work items added yet.</p>`);
+
+        bindQuickEditButtons(panel);
+
+        panel.querySelectorAll('[data-open-work-lightbox]').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = Number(el.getAttribute('data-open-work-lightbox'));
+            const wk = (state.sections.works || [])[idx];
+            if (!wk) return;
+            document.getElementById('lightboxWorkTag').textContent = wk.tag || 'WORK SHOWCASE';
+            document.getElementById('lightboxWorkTitle').textContent = wk.title || 'Project';
+            document.getElementById('lightboxWorkDesc').textContent = wk.desc || '';
+            const imgEl = document.getElementById('lightboxWorkImg');
+            const imgWrap = document.getElementById('lightboxImgWrap');
+            if (wk.image) {
+              imgEl.src = wk.image;
+              imgWrap.classList.remove('hidden');
+            } else {
+              imgWrap.classList.add('hidden');
+            }
+            const linkEl = document.getElementById('lightboxWorkLink');
+            if (wk.link && wk.link.trim()) {
+              linkEl.href = wk.link.trim();
+              linkEl.classList.remove('hidden');
+            } else {
+              linkEl.classList.add('hidden');
+            }
+            const m = document.getElementById('modalWorkLightbox');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+          });
+        });
+        return;
+      }
+
+      if (activeSection === 'SKILLS') {
+        const items = state.sections.skills || [];
+        const adminHeader = state.isAdmin
+          ? `<div class="flex justify-end mb-1"><button type="button" data-quick-edit="skills" class="rounded bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/40 px-2 py-0.5 text-[10px] font-bold text-purple-200">+ Add / Edit Skills</button></div>`
+          : '';
+        panel.innerHTML = adminHeader + `
+          <div class="grid grid-cols-1 gap-1.5">
+            ${items.map(sk => `
+              <div class="flex items-center justify-between rounded-lg bg-black/30 border border-white/10 px-2.5 py-1.5">
+                <div>
+                  <div class="text-[11.5px] font-bold text-white">${escapeHtml(sk.name)}</div>
+                  <span class="text-[9.5px] uppercase tracking-wider text-white/60">${escapeHtml(sk.type)} SKILL</span>
+                </div>
+                <span class="rounded bg-sky-400/20 border border-sky-300/40 px-2 py-0.5 text-[10px] font-bold text-sky-200">${escapeHtml(sk.level)}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        bindQuickEditButtons(panel);
+        return;
+      }
+
+      if (activeSection === 'ACHIEVEMENTS') {
+        const items = state.sections.achievements || [];
+        const adminHeader = state.isAdmin
+          ? `<div class="flex justify-end mb-1"><button type="button" data-quick-edit="achievements" class="rounded bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-200">+ Add / Edit Achievements</button></div>`
+          : '';
+        panel.innerHTML = adminHeader + (items.length ? items.map(ach => `
+          <div class="rounded-lg bg-black/35 border border-white/15 p-2.5 hover:border-amber-300/50 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white">${escapeHtml(ach.title)}</span>
+              <span class="shrink-0 rounded-full bg-amber-400/20 border border-amber-300/40 px-2 py-0.5 text-[9.5px] font-bold text-amber-200">${escapeHtml(ach.badge)}</span>
+            </div>
+            <div class="text-[10px] font-semibold text-sky-300 mt-0.5">${escapeHtml(ach.issuer)}</div>
+            <p class="text-[11px] text-white/75 mt-1 leading-snug whitespace-pre-line">${escapeHtml(ach.desc)}</p>
+          </div>
+        `).join('') : `<p class="text-xs text-white/50 italic">No achievements added yet.</p>`);
+        bindQuickEditButtons(panel);
+        return;
+      }
+
+      if (activeSection === 'CONTACT ME') {
+        const items = state.sections.contacts || [];
+        const adminHeader = state.isAdmin
+          ? `<div class="flex justify-end mb-1"><button type="button" data-quick-edit="contact" class="rounded bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-bold text-emerald-200">+ Add / Edit Contact Info</button></div>`
+          : '';
+        panel.innerHTML = adminHeader + (items.length ? `
+          <div class="grid grid-cols-1 gap-1.5">
+            ${items.map(ct => {
+              const href = ct.link && ct.link.trim() ? ct.link.trim() : '';
+              const isExternal = href.startsWith('http');
+              return `
+                <div class="rounded-lg bg-black/35 border border-white/12 px-3 py-2 flex items-center justify-between gap-2 hover:border-sky-300/50 transition">
+                  <div>
+                    <span class="block text-[9.5px] font-bold uppercase tracking-wider text-sky-300">${escapeHtml(ct.label)}</span>
+                    ${href
+                      ? `<a href="${escapeHtml(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="text-xs font-bold text-white hover:text-amber-300 underline decoration-white/30 underline-offset-2 transition">${escapeHtml(ct.value)}</a>`
+                      : `<span class="text-xs font-bold text-white">${escapeHtml(ct.value)}</span>`
+                    }
+                  </div>
+                  ${href ? `<a href="${escapeHtml(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="shrink-0 rounded bg-white/10 hover:bg-white/20 px-2 py-1 text-[9.5px] font-bold text-sky-200 transition">Connect ↗</a>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `<p class="text-xs text-white/50 italic">No contact details added yet.</p>`);
+        bindQuickEditButtons(panel);
+      }
+    }
+
+    const AURA_COLORS = {
+      default: 'rgba(0, 0, 0, 0.75)',
+      shadow: 'rgba(139, 92, 246, 0.92)',
+      cyan: 'rgba(56, 189, 248, 0.9)',
+      crimson: 'rgba(239, 68, 68, 0.9)',
+      gold: 'rgba(251, 191, 36, 0.88)',
+      emerald: 'rgba(16, 185, 129, 0.88)'
+    };
+
+    const ALL_CARD_THEMES = [
+      'card-sung',
+      'card-theme-violet',
+      'card-theme-obsidian',
+      'card-theme-crimson',
+      'card-theme-emerald'
+    ];
+
+    function getResolvedCharSrc() {
+      const cfg = state.charConfig;
+      if (cfg.preset === 'custom' && cfg.customDataUrl) {
+        return cfg.customDataUrl;
+      }
+      return BUILTIN_SUNG_SRC || document.getElementById('imgCharSung').src;
+    }
+
+    function computeCharFilter(cfg) {
+      const auraColor = AURA_COLORS[cfg.aura] || AURA_COLORS.default;
+      const blurPx = cfg.aura === 'default' ? 30 : Math.max(4, cfg.auraStrength);
+      const yDrop = cfg.aura === 'default' ? 16 : 0;
+      const extraDrop = cfg.aura === 'default' ? '' : ` drop-shadow(0 12px 24px rgba(0,0,0,0.7))`;
+      return `hue-rotate(${cfg.hue}deg) brightness(${cfg.brightness}%) contrast(${cfg.contrast}%) drop-shadow(0 ${yDrop}px ${blurPx}px ${auraColor})${extraDrop}`;
+    }
+
+    function applyCharacterVisuals() {
+      const cfg = state.charConfig;
+      const imgEl = document.getElementById('imgCharSung');
+      const cardEl = document.getElementById('heroCardSung');
+      if (!imgEl || !cardEl) return;
+
+      const resolvedSrc = getResolvedCharSrc();
+      if (resolvedSrc && imgEl.src !== resolvedSrc) {
+        imgEl.src = resolvedSrc;
+      }
+
+      const scaleVal = (cfg.scale || 100) / 100;
+      const flipVal = cfg.flipX ? -1 : 1;
+      imgEl.style.transform = `translate(${cfg.offsetX || 0}px, ${cfg.offsetY || 0}px) scale(${scaleVal * flipVal}, ${scaleVal})`;
+      imgEl.style.filter = computeCharFilter(cfg);
+
+      ALL_CARD_THEMES.forEach(cls => cardEl.classList.remove(cls));
+      cardEl.classList.add(cfg.cardTheme || 'card-sung');
+    }
+
+    function renderAll() {
+      renderCardHeaderAndRail();
+      renderCardPanel();
+      applyCharacterVisuals();
+
+      const adminBar = document.getElementById('adminToolbar');
+      if (adminBar) {
+        if (state.isAdmin) {
+          adminBar.classList.add('admin-unlocked');
+        } else {
+          adminBar.classList.remove('admin-unlocked');
+        }
+      }
+
+      const toggleLabel = document.getElementById('loreToggleLabel');
+      if (toggleLabel) {
+        toggleLabel.textContent = state.mode === 'original' ? 'Switch to Dev Bio' : 'Switch to Original Bio';
+      }
+    }
+
+    function openCharStudio() {
+      syncCharStudioUI();
+      const m = document.getElementById('modalCharStudio');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCharStudio() {
+      const m = document.getElementById('modalCharStudio');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function syncCharStudioUI() {
+      const cfg = state.charConfig;
+
+      document.getElementById('chkCharFlip').checked = !!cfg.flipX;
+      document.getElementById('rngCharScale').value = cfg.scale;
+      document.getElementById('valCharScale').textContent = cfg.scale + '%';
+      document.getElementById('rngCharX').value = cfg.offsetX;
+      document.getElementById('valCharX').textContent = (cfg.offsetX >= 0 ? '+' : '') + cfg.offsetX + 'px';
+      document.getElementById('rngCharY').value = cfg.offsetY;
+      document.getElementById('valCharY').textContent = (cfg.offsetY >= 0 ? '+' : '') + cfg.offsetY + 'px';
+
+      document.getElementById('selCharAura').value = cfg.aura;
+      document.getElementById('rngAuraStrength').value = cfg.auraStrength;
+      document.getElementById('valAuraStrength').textContent = cfg.auraStrength + 'px';
+
+      document.getElementById('rngCharHue').value = cfg.hue;
+      document.getElementById('valCharHue').textContent = cfg.hue + '°';
+      document.getElementById('rngCharBright').value = cfg.brightness;
+      document.getElementById('valCharBright').textContent = cfg.brightness + '%';
+      document.getElementById('rngCharContrast').value = cfg.contrast;
+      document.getElementById('valCharContrast').textContent = cfg.contrast + '%';
+
+      document.getElementById('selCardTheme').value = cfg.cardTheme;
+      document.getElementById('selParticleType').value = cfg.particleType;
+
+      const stage = document.getElementById('studioPreviewStage');
+      ALL_CARD_THEMES.forEach(cls => stage.classList.remove(cls));
+      stage.classList.add(cfg.cardTheme || 'card-sung');
+
+      const prevImg = document.getElementById('studioPreviewImg');
+      prevImg.src = getResolvedCharSrc();
+      const scaleVal = (cfg.scale || 100) / 100;
+      const flipVal = cfg.flipX ? -1 : 1;
+      prevImg.style.transform = `translate(${(cfg.offsetX || 0) * 0.45}px, ${(cfg.offsetY || 0) * 0.45}px) scale(${scaleVal * flipVal}, ${scaleVal})`;
+      prevImg.style.filter = computeCharFilter(cfg);
+
+      document.getElementById('studioScaleLabel').textContent = `Scale: ${cfg.scale}% • Aura: ${cfg.aura.toUpperCase()}`;
+    }
+
+    function openContactModal() {
+      const m = document.getElementById('modalContact');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeContactModal() {
+      const m = document.getElementById('modalContact');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let activeAdminModalTab = 'profile';
+
+    function switchAdminModalTab(tabName) {
+      activeAdminModalTab = tabName || 'profile';
+      const tabMap = {
+        profile: 'adminTabProfile',
+        experiences: 'adminTabExperiences',
+        work: 'adminTabWork',
+        achievements: 'adminTabAchievements',
+        contact: 'adminTabContact',
+        skills: 'adminTabSkills'
+      };
+      Object.keys(tabMap).forEach(k => {
+        const el = document.getElementById(tabMap[k]);
+        if (el) {
+          if (k === activeAdminModalTab) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+      document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+        if (btn.getAttribute('data-admin-tab') === activeAdminModalTab) {
+          btn.className = 'rounded-lg px-3 py-1.5 text-xs font-bold bg-sky-400 text-slate-950 transition';
+        } else {
+          btn.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold bg-white/10 text-white/80 hover:text-white transition';
+        }
+      });
+    }
+
+    function bindQuickEditButtons(container) {
+      container.querySelectorAll('[data-quick-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!state.isAdmin) return;
+          const targetTab = btn.getAttribute('data-quick-edit');
+          openCustomizerModal(targetTab);
+        });
+      });
+    }
+
+    function syncDraftFromDOM() {
+      // Collect current values from dynamic list inputs before adding/removing rows
+      const expNodes = document.querySelectorAll('[data-exp-row]');
+      if (expNodes.length || document.getElementById('adminExperiencesList').dataset.rendered === '1') {
+        state.sections.experiences = Array.from(expNodes).map(row => ({
+          role: row.querySelector('[data-field="role"]').value,
+          company: row.querySelector('[data-field="company"]').value,
+          period: row.querySelector('[data-field="period"]').value,
+          desc: row.querySelector('[data-field="desc"]').value
+        }));
+      }
+
+      const workNodes = document.querySelectorAll('[data-work-row]');
+      if (workNodes.length || document.getElementById('adminWorkList').dataset.rendered === '1') {
+        state.sections.works = Array.from(workNodes).map(row => ({
+          title: row.querySelector('[data-field="title"]').value,
+          tag: row.querySelector('[data-field="tag"]').value,
+          link: row.querySelector('[data-field="link"]').value,
+          image: row.querySelector('[data-field="image"]').value,
+          desc: row.querySelector('[data-field="desc"]').value
+        }));
+      }
+
+      const achNodes = document.querySelectorAll('[data-ach-row]');
+      if (achNodes.length || document.getElementById('adminAchievementsList').dataset.rendered === '1') {
+        state.sections.achievements = Array.from(achNodes).map(row => ({
+          title: row.querySelector('[data-field="title"]').value,
+          badge: row.querySelector('[data-field="badge"]').value,
+          issuer: row.querySelector('[data-field="issuer"]').value,
+          desc: row.querySelector('[data-field="desc"]').value
+        }));
+      }
+
+      const ctNodes = document.querySelectorAll('[data-ct-row]');
+      if (ctNodes.length || document.getElementById('adminContactList').dataset.rendered === '1') {
+        state.sections.contacts = Array.from(ctNodes).map(row => ({
+          label: row.querySelector('[data-field="label"]').value,
+          value: row.querySelector('[data-field="value"]').value,
+          link: row.querySelector('[data-field="link"]').value
+        }));
+      }
+
+      const affNodes = document.querySelectorAll('[data-aff-row]');
+      if (affNodes.length || document.getElementById('adminAffiliationsList').dataset.rendered === '1') {
+        state.sections.affiliations = Array.from(affNodes).map(row => ({
+          role: row.querySelector('[data-field="role"]').value,
+          org: row.querySelector('[data-field="org"]').value,
+          period: row.querySelector('[data-field="period"]').value,
+          desc: row.querySelector('[data-field="desc"]').value
+        }));
+      }
+
+      const skNodes = document.querySelectorAll('[data-sk-row]');
+      if (skNodes.length || document.getElementById('adminSkillsList').dataset.rendered === '1') {
+        state.sections.skills = Array.from(skNodes).map(row => ({
+          name: row.querySelector('[data-field="name"]').value,
+          level: row.querySelector('[data-field="level"]').value,
+          type: row.querySelector('[data-field="type"]').value
+        }));
+      }
+    }
+
+    function renderAdminSectionEditors() {
+      // 1. Experiences
+      const expContainer = document.getElementById('adminExperiencesList');
+      expContainer.dataset.rendered = '1';
+      expContainer.innerHTML = (state.sections.experiences || []).map((exp, idx) => `
+        <div data-exp-row="${idx}" class="rounded-lg bg-black/40 border border-white/15 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Experience #${idx + 1}</span>
+            <button type="button" data-del-exp="${idx}" class="rounded bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 px-2 py-0.5 text-[10px] font-bold text-rose-300">✕ Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" data-field="role" value="${escapeHtml(exp.role)}" placeholder="Role / Title (e.g. Full-Stack Dev)" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            <input type="text" data-field="company" value="${escapeHtml(exp.company)}" placeholder="Company / Organization" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            <input type="text" data-field="period" value="${escapeHtml(exp.period)}" placeholder="Period (e.g. 2024 — PRESENT)" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <textarea data-field="desc" rows="2" placeholder="Describe your key responsibilities and impact..." class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">${escapeHtml(exp.desc)}</textarea>
+        </div>
+      `).join('');
+
+      expContainer.querySelectorAll('[data-del-exp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-del-exp'));
+          state.sections.experiences.splice(i, 1);
+          renderAdminSectionEditors();
+        });
+      });
+
+      // 1B. Work (Pictures, Text, Links)
+      const workContainer = document.getElementById('adminWorkList');
+      workContainer.dataset.rendered = '1';
+      workContainer.innerHTML = (state.sections.works || []).map((wk, idx) => `
+        <div data-work-row="${idx}" class="rounded-lg bg-black/40 border border-white/15 p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Work Item #${idx + 1}</span>
+            <button type="button" data-del-work="${idx}" class="rounded bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 px-2 py-0.5 text-[10px] font-bold text-rose-300">✕ Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" data-field="title" value="${escapeHtml(wk.title || '')}" placeholder="Project / Work Title" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            <input type="text" data-field="tag" value="${escapeHtml(wk.tag || '')}" placeholder="Category / Tech Stack Badge" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            <input type="text" data-field="link" value="${escapeHtml(wk.link || '')}" placeholder="Project Link (https://...)" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <div class="sm:col-span-7 flex items-center gap-2">
+              <label class="cursor-pointer shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>Upload Picture</span>
+                <input type="file" accept="image/*" data-upload-work-img="${idx}" class="hidden" />
+              </label>
+              <input type="text" data-field="image" value="${escapeHtml(wk.image || '')}" placeholder="Or paste image URL / uploaded data..." class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-[11px] text-white/80" />
+            </div>
+            <div class="sm:col-span-5 flex items-center justify-end gap-2">
+              ${wk.image ? `
+                <img src="${escapeHtml(wk.image)}" alt="Preview" class="h-10 w-16 object-cover rounded border border-white/20" />
+                <button type="button" data-clear-work-img="${idx}" class="rounded bg-white/10 hover:bg-white/20 px-2 py-1 text-[10px] text-white/75">Clear Pic</button>
+              ` : `<span class="text-[10px] text-white/40 italic">No picture attached</span>`}
+            </div>
+          </div>
+          <textarea data-field="desc" rows="2" placeholder="Describe your work, features, and links..." class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">${escapeHtml(wk.desc || '')}</textarea>
+        </div>
+      `).join('');
+
+      workContainer.querySelectorAll('[data-del-work]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-del-work'));
+          state.sections.works.splice(i, 1);
+          renderAdminSectionEditors();
+        });
+      });
+
+      workContainer.querySelectorAll('[data-clear-work-img]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-clear-work-img'));
+          if (state.sections.works[i]) state.sections.works[i].image = '';
+          renderAdminSectionEditors();
+        });
+      });
+
+      workContainer.querySelectorAll('[data-upload-work-img]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file || !file.type.startsWith('image/')) return;
+          syncDraftFromDOM();
+          const idx = Number(inp.getAttribute('data-upload-work-img'));
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const tempImg = new Image();
+            tempImg.onload = () => {
+              const c = document.createElement('canvas');
+              const maxDim = 560;
+              const scale = Math.min(1, maxDim / Math.max(tempImg.width, tempImg.height));
+              c.width = Math.round(tempImg.width * scale);
+              c.height = Math.round(tempImg.height * scale);
+              const ctx = c.getContext('2d');
+              ctx.drawImage(tempImg, 0, 0, c.width, c.height);
+              if (state.sections.works[idx]) {
+                state.sections.works[idx].image = c.toDataURL('image/jpeg', 0.78);
+                renderAdminSectionEditors();
+                showToast('Work picture uploaded! Click Apply & Save Portfolio to publish.');
+              }
+            };
+            tempImg.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // 2. Achievements
+      const achContainer = document.getElementById('adminAchievementsList');
+      achContainer.dataset.rendered = '1';
+      achContainer.innerHTML = (state.sections.achievements || []).map((ach, idx) => `
+        <div data-ach-row="${idx}" class="rounded-lg bg-black/40 border border-white/15 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Achievement #${idx + 1}</span>
+            <button type="button" data-del-ach="${idx}" class="rounded bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 px-2 py-0.5 text-[10px] font-bold text-rose-300">✕ Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" data-field="title" value="${escapeHtml(ach.title)}" placeholder="Achievement / Award Title" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            <input type="text" data-field="badge" value="${escapeHtml(ach.badge)}" placeholder="Badge / Metric (e.g. 1ST PLACE)" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            <input type="text" data-field="issuer" value="${escapeHtml(ach.issuer)}" placeholder="Issuer / Event / Year" class="rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <textarea data-field="desc" rows="2" placeholder="Details about this achievement..." class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white">${escapeHtml(ach.desc)}</textarea>
+        </div>
+      `).join('');
+
+      achContainer.querySelectorAll('[data-del-ach]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-del-ach'));
+          state.sections.achievements.splice(i, 1);
+          renderAdminSectionEditors();
+        });
+      });
+
+      // 3. Contact Me
+      const ctContainer = document.getElementById('adminContactList');
+      ctContainer.dataset.rendered = '1';
+      ctContainer.innerHTML = (state.sections.contacts || []).map((ct, idx) => `
+        <div data-ct-row="${idx}" class="rounded-lg bg-black/40 border border-white/15 p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <div class="sm:col-span-3">
+            <input type="text" data-field="label" value="${escapeHtml(ct.label)}" placeholder="Platform (e.g. Phone, Insta)" class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-4">
+            <input type="text" data-field="value" value="${escapeHtml(ct.value)}" placeholder="Display Value (e.g. +91 98765...)" class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-4">
+            <input type="text" data-field="link" value="${escapeHtml(ct.link || '')}" placeholder="URL / tel: / mailto: (optional)" class="w-full rounded bg-slate-900 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-1 flex justify-end">
+            <button type="button" data-del-ct="${idx}" class="rounded bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/30 px-2 py-1 text-[10px] font-bold text-rose-300" title="Remove">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      ctContainer.querySelectorAll('[data-del-ct]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-del-ct'));
+          state.sections.contacts.splice(i, 1);
+          renderAdminSectionEditors();
+        });
+      });
+
+      // 4. Affiliations
+      const affContainer = document.getElementById('adminAffiliationsList');
+      affContainer.dataset.rendered = '1';
+      affContainer.innerHTML = (state.sections.affiliations || []).map((aff, idx) => `
+        <div data-aff-row="${idx}" class="rounded-lg bg-black/40 border border-white/15 p-2.5 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-sky-300">Affiliation #${idx + 1}</span>
+            <button type="button" data-del-aff="${idx}" class="text-[10px] text-rose-300 font-bold">✕ Remove</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" data-field="role" value="${escapeHtml(aff.role)}" placeholder="Degree / Role" class="rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+            <input type="text" data-field="org" value="${escapeHtml(aff.org)}" placeholder="University / Org" class="rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+            <input type="text" data-field="period" value="${escapeHtml(aff.period)}" placeholder="Years" class="rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+          </div>
+          <input type="text" data-field="desc" value="${escapeHtml(aff.desc)}" placeholder="Short description" class="w-full rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+        </div>
+      `).join('');
+
+      affContainer.querySelectorAll('[data-del-aff]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-del-aff'));
+          state.sections.affiliations.splice(i, 1);
+          renderAdminSectionEditors();
+        });
+      });
+
+      // 5. Skills
+      const skContainer = document.getElementById('adminSkillsList');
+      skContainer.dataset.rendered = '1';
+      skContainer.innerHTML = (state.sections.skills || []).map((sk, idx) => `
+        <div data-sk-row="${idx}" class="rounded-lg bg-black/40 border border-white/15 p-2 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <div class="sm:col-span-6">
+            <input type="text" data-field="name" value="${escapeHtml(sk.name)}" placeholder="Skill Name" class="w-full rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-3">
+            <input type="text" data-field="level" value="${escapeHtml(sk.level)}" placeholder="Lv. MAX" class="w-full rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <input type="text" data-field="type" value="${escapeHtml(sk.type)}" placeholder="ACTIVE" class="w-full rounded bg-slate-900 border border-white/15 px-2 py-1 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-1 flex justify-end">
+            <button type="button" data-del-sk="${idx}" class="text-xs text-rose-300 font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      skContainer.querySelectorAll('[data-del-sk]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          const i = Number(btn.getAttribute('data-del-sk'));
+          state.sections.skills.splice(i, 1);
+          renderAdminSectionEditors();
+        });
+      });
+    }
+
+    function populateCustomizerInputs() {
+      document.getElementById('inputSungName').value = state.customProfile.name;
+      document.getElementById('inputSungAka').value = state.customProfile.aka;
+      document.getElementById('inputSungSub').value = state.customProfile.sub;
+      document.getElementById('inputSungBio1').value = state.mode === 'original' ? state.customProfile.originalBio1 : state.customProfile.portfolioBio1;
+      document.getElementById('inputSungBio2').value = state.mode === 'original' ? state.customProfile.originalBio2 : state.customProfile.portfolioBio2;
+      document.getElementById('inputRankLetter').value = state.customProfile.rankLetter;
+      document.getElementById('inputAdminPasscode').value = state.adminPasscode || 'monarch';
+      renderAdminSectionEditors();
+    }
+
+    function openCustomizerModal(initialTab) {
+      if (!state.isAdmin) return;
+      populateCustomizerInputs();
+      switchAdminModalTab(typeof initialTab === 'string' ? initialTab : 'profile');
+      const m = document.getElementById('modalCustomizer');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeCustomizerModal() {
+      const m = document.getElementById('modalCustomizer');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function initListeners() {
+      window._rawUpload = null;
+
+      function processUserImage(rawDataUrl, autoRemove, tol) {
+        window._rawUpload = rawDataUrl;
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const c = document.createElement('canvas');
+          const maxDim = 520;
+          const scale = Math.min(1, maxDim / Math.max(tempImg.width, tempImg.height));
+          c.width = Math.round(tempImg.width * scale);
+          c.height = Math.round(tempImg.height * scale);
+          const ctx = c.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, c.width, c.height);
+
+          if (autoRemove) {
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const d = imgData.data;
+            const r0 = d[0], g0 = d[1], b0 = d[2];
+            const trIdx = (c.width - 1) * 4;
+            const r1 = d[trIdx], g1 = d[trIdx+1], b1 = d[trIdx+2];
+            const threshold = Number(tol) || 42;
+            for (let i = 0; i < d.length; i += 4) {
+              const dist0 = Math.hypot(d[i] - r0, d[i+1] - g0, d[i+2] - b0);
+              const dist1 = Math.hypot(d[i] - r1, d[i+1] - g1, d[i+2] - b1);
+              const dist = Math.min(dist0, dist1);
+              if (dist < threshold) {
+                d[i+3] = 0;
+              } else if (dist < threshold + 16) {
+                d[i+3] = Math.round(((dist - threshold) / 16) * d[i+3]);
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+          }
+
+          state.charConfig.preset = 'custom';
+          let encodedChar = c.toDataURL('image/webp', 0.85);
+          if (!encodedChar.startsWith('data:image/webp')) {
+            encodedChar = c.toDataURL('image/png');
+          }
+          state.charConfig.customDataUrl = encodedChar;
+          saveState();
+          applyCharacterVisuals();
+          syncCharStudioUI();
+          showToast('Your custom image is now live on the Shadow Card!');
+        };
+        tempImg.src = rawDataUrl;
+      }
+
+      function handleFileUpload(file, openStudioAfter) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const autoRemove = document.getElementById('chkAutoRemoveBg').checked;
+          const tol = document.getElementById('rngBgTol').value;
+          processUserImage(ev.target.result, autoRemove, tol);
+          if (openStudioAfter) {
+            openCharStudio();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('inputCharUpload').addEventListener('change', (e) => {
+        handleFileUpload(e.target.files && e.target.files[0], false);
+      });
+      document.getElementById('cardDirectUpload').addEventListener('change', (e) => {
+        handleFileUpload(e.target.files && e.target.files[0], true);
+      });
+
+      const cardEl = document.getElementById('heroCardSung');
+      cardEl.addEventListener('dragover', (e) => {
+        if (!state.isAdmin) return;
+        e.preventDefault();
+        cardEl.classList.add('ring-2', 'ring-sky-400');
+      });
+      cardEl.addEventListener('dragleave', () => {
+        if (!state.isAdmin) return;
+        cardEl.classList.remove('ring-2', 'ring-sky-400');
+      });
+      cardEl.addEventListener('drop', (e) => {
+        if (!state.isAdmin) return;
+        e.preventDefault();
+        cardEl.classList.remove('ring-2', 'ring-sky-400');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleFileUpload(file, true);
+      });
+
+      document.getElementById('chkAutoRemoveBg').addEventListener('change', () => {
+        const raw = window._rawUpload || state.charConfig.customDataUrl;
+        if (state.charConfig.preset === 'custom' && raw) {
+          processUserImage(raw, document.getElementById('chkAutoRemoveBg').checked, document.getElementById('rngBgTol').value);
+        }
+      });
+
+      document.getElementById('rngBgTol').addEventListener('input', (e) => {
+        document.getElementById('valBgTol').textContent = 'Tol: ' + e.target.value;
+        const raw = window._rawUpload;
+        if (state.charConfig.preset === 'custom' && raw && document.getElementById('chkAutoRemoveBg').checked) {
+          processUserImage(raw, true, e.target.value);
+        }
+      });
+
+      document.getElementById('btnRestoreDefaultChar').addEventListener('click', () => {
+        state.charConfig.preset = 'sung';
+        state.charConfig.customDataUrl = null;
+        saveState();
+        applyCharacterVisuals();
+        syncCharStudioUI();
+        showToast('Restored Sung Jin-Woo cutout.');
+      });
+
+      document.getElementById('btnCardAdjustChar').addEventListener('click', openCharStudio);
+      document.getElementById('btnCloseCharStudio').addEventListener('click', closeCharStudio);
+
+      const studioBindings = [
+        { id: 'chkCharFlip', prop: 'flipX', isCheck: true },
+        { id: 'rngCharScale', prop: 'scale', isNum: true },
+        { id: 'rngCharX', prop: 'offsetX', isNum: true },
+        { id: 'rngCharY', prop: 'offsetY', isNum: true },
+        { id: 'selCharAura', prop: 'aura' },
+        { id: 'rngAuraStrength', prop: 'auraStrength', isNum: true },
+        { id: 'rngCharHue', prop: 'hue', isNum: true },
+        { id: 'rngCharBright', prop: 'brightness', isNum: true },
+        { id: 'rngCharContrast', prop: 'contrast', isNum: true },
+        { id: 'selCardTheme', prop: 'cardTheme' },
+        { id: 'selParticleType', prop: 'particleType' }
+      ];
+
+      studioBindings.forEach(b => {
+        const el = document.getElementById(b.id);
+        const evtName = b.isCheck || b.id.startsWith('sel') ? 'change' : 'input';
+        el.addEventListener(evtName, () => {
+          state.charConfig[b.prop] = b.isCheck ? el.checked : (b.isNum ? Number(el.value) : el.value);
+          applyCharacterVisuals();
+          syncCharStudioUI();
+        });
+      });
+
+      document.getElementById('btnResetCharStudio').addEventListener('click', () => {
+        state.charConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.charConfig));
+        saveState();
+        applyCharacterVisuals();
+        syncCharStudioUI();
+        showToast('Character appearance reset to default.');
+      });
+
+      document.getElementById('btnSaveCharStudio').addEventListener('click', () => {
+        saveState();
+        renderAll();
+        closeCharStudio();
+        showToast('Character customization saved & applied!');
+      });
+
+      document.getElementById('btnToggleLoreMode').addEventListener('click', () => {
+        state.mode = state.mode === 'portfolio' ? 'original' : 'portfolio';
+        state.activeTab = 'ABOUT';
+        saveState();
+        renderAll();
+        showToast(state.mode === 'original' ? 'Switched to original Solo Leveling bio!' : 'Switched to Developer Portfolio bio!');
+      });
+
+      // Public Viewer Navigation (Read-only for visitors!)
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nav = btn.getAttribute('data-nav');
+          if (nav === 'home') {
+            state.activeTab = 'ABOUT';
+          } else if (nav === 'characters') {
+            state.activeTab = 'STATUS';
+          } else if (nav === 'help') {
+            state.activeTab = 'SKILLS';
+          }
+          renderCardHeaderAndRail();
+          renderCardPanel();
+        });
+      });
+
+      // Secret Admin Trigger 1: Triple-clicking the top-left 3-dots menu OR the S-Rank badge opens Admin Auth!
+      let secretClickCount = 0;
+      let secretClickTimer = null;
+      function handleSecretTrigger() {
+        secretClickCount += 1;
+        clearTimeout(secretClickTimer);
+        if (secretClickCount >= 3) {
+          secretClickCount = 0;
+          if (state.isAdmin) {
+            showToast('Admin Mode is already unlocked.');
+          } else {
+            openAdminAuthModal();
+          }
+          return;
+        }
+        secretClickTimer = setTimeout(() => {
+          if (secretClickCount === 1) {
+            // Single click on 3-dots cycles read-only tabs for normal visitors
+            state.activeTab = state.activeTab === 'ABOUT' ? 'EXPERIENCES' : 'ABOUT';
+            renderCardHeaderAndRail();
+            renderCardPanel();
+          }
+          secretClickCount = 0;
+        }, 380);
+      }
+
+      document.getElementById('btnCardMenu').addEventListener('click', handleSecretTrigger);
+      document.getElementById('sungRankLetter').addEventListener('click', handleSecretTrigger);
+
+      // Secret Admin Trigger 2: Keyboard shortcut Ctrl + Shift + A (or Alt + A)
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) || (e.altKey && (e.key === 'a' || e.key === 'A'))) {
+          e.preventDefault();
+          if (state.isAdmin) {
+            state.isAdmin = false;
+            renderAll();
+            showToast('Admin Mode locked. Viewing as public visitor.');
+          } else {
+            openAdminAuthModal();
+          }
+        }
+      });
+
+      function openAdminAuthModal() {
+        document.getElementById('adminAuthError').classList.add('hidden');
+        document.getElementById('inputAuthPass').value = '';
+        const m = document.getElementById('modalAdminAuth');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        setTimeout(() => document.getElementById('inputAuthPass').focus(), 50);
+      }
+
+      function closeAdminAuthModal() {
+        const m = document.getElementById('modalAdminAuth');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      document.getElementById('btnCloseAdminAuth').addEventListener('click', closeAdminAuthModal);
+
+      document.getElementById('formAdminAuth').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('inputAuthPass').value.trim();
+        if (entered === (state.adminPasscode || 'monarch') || entered.toLowerCase() === 'monarch') {
+          if (entered.toLowerCase() === 'monarch' && state.adminPasscode !== 'monarch') {
+            state.adminPasscode = 'monarch';
+            saveState();
+          }
+          state.isAdmin = true;
+          closeAdminAuthModal();
+          renderAll();
+          showToast('System Admin verified! Edit & Upload controls unlocked.');
+        } else {
+          document.getElementById('adminAuthError').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnLockAdmin').addEventListener('click', () => {
+        state.isAdmin = false;
+        closeCharStudio();
+        closeCustomizerModal();
+        renderAll();
+        showToast('Admin Mode locked. Visitors cannot see any edit options.');
+      });
+
+      function buildPublishedHtml() {
+        const cloneDoc = document.documentElement.cloneNode(true);
+
+        // CRITICAL FIX: Remove ALL Canvas/sandbox injected scripts (e.g. data-bard-client-injected)
+        // and any unknown scripts so the downloaded HTML runs cleanly standalone in any browser!
+        cloneDoc.querySelectorAll('[data-bard-client-injected], [ws-interception-config]').forEach(el => el.remove());
+        cloneDoc.querySelectorAll('script').forEach(sc => {
+          const src = sc.getAttribute('src') || '';
+          const id = sc.getAttribute('id') || '';
+          if (id !== 'appMainScript' && !src.includes('cdn.tailwindcss.com')) {
+            sc.remove();
+          }
+        });
+
+        // Remove runtime-injected Tailwind <style> tags (keep only our own #appCustomStyles)
+        cloneDoc.querySelectorAll('style').forEach(st => {
+          if (st.getAttribute('id') !== 'appCustomStyles') {
+            st.remove();
+          }
+        });
+
+        // Clear dynamically populated containers so the standalone page boots fresh without stale DOM
+        [
+          'sungDynamicPanel',
+          'sungRailContainer',
+          'adminExperiencesList',
+          'adminWorkList',
+          'adminAchievementsList',
+          'adminContactList',
+          'adminAffiliationsList',
+          'adminSkillsList'
+        ].forEach(id => {
+          const el = cloneDoc.querySelector('#' + id);
+          if (el) {
+            el.innerHTML = '';
+            el.removeAttribute('data-rendered');
+          }
+        });
+
+        // Hide admin toolbar, all modals, and toast in the exported snapshot
+        const bar = cloneDoc.querySelector('#adminToolbar');
+        if (bar) bar.classList.remove('admin-unlocked');
+        ['modalCharStudio', 'modalCustomizer', 'modalContact', 'modalAdminAuth', 'modalWorkLightbox', 'modalPublishCode', 'systemToast'].forEach(id => {
+          const el = cloneDoc.querySelector('#' + id);
+          if (el) {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+        const pubTxt = cloneDoc.querySelector('#txtPublishedHtml');
+        if (pubTxt) pubTxt.textContent = '';
+
+        // Keep exported HTML compact for Google Sites: set #imgCharSung directly to active image
+        const imgSung = cloneDoc.querySelector('#imgCharSung');
+        if (imgSung) {
+          if (state.charConfig.preset === 'custom' && state.charConfig.customDataUrl) {
+            imgSung.setAttribute('src', state.charConfig.customDataUrl);
+          } else if (BUILTIN_SUNG_SRC) {
+            imgSung.setAttribute('src', BUILTIN_SUNG_SRC);
+          }
+        }
+        const prevImg = cloneDoc.querySelector('#studioPreviewImg');
+        if (prevImg) prevImg.setAttribute('src', '');
+
+        const compactCharConfig = Object.assign({}, state.charConfig);
+        if (compactCharConfig.preset === 'custom' && compactCharConfig.customDataUrl) {
+          // Already baked directly into #imgCharSung src above so we don't store the base64 twice
+          compactCharConfig.preset = 'sung';
+          compactCharConfig.customDataUrl = null;
+        }
+        const bakedState = {
+          publishedAt: Date.now(),
+          isAdmin: false,
+          adminPasscode: state.adminPasscode || 'monarch',
+          mode: state.mode,
+          activeTab: 'ABOUT',
+          bonusStats: state.bonusStats,
+          charConfig: compactCharConfig,
+          customProfile: state.customProfile,
+          sections: state.sections
+        };
+
+        // Safely serialize JSON (escape closing script tags so it never breaks the HTML)
+        const safeJson = JSON.stringify(bakedState, null, 2).replace(new RegExp('<' + '/script', 'gi'), '<' + '\\/script');
+        let htmlStr = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+        htmlStr = htmlStr.replace(
+          /\/\*__PORTFOLIO_STATE_START__\*\/[\s\S]*?\/\*__PORTFOLIO_STATE_END__\*\//,
+          () => '/*__PORTFOLIO_STATE_START__*/\n    const DEFAULT_STATE = ' + safeJson + ';\n    /*__PORTFOLIO_STATE_END__*/'
+        );
+        return htmlStr;
+      }
+
+      function triggerDownloadHtml(htmlStr) {
+        const blob = new Blob([htmlStr], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded index.html with all your changes baked in & Admin locked!');
+      }
+
+      function copyTextReliable(text, textareaEl) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => {
+            if (textareaEl) {
+              textareaEl.focus();
+              textareaEl.select();
+              try { return document.execCommand('copy'); } catch (e) { return false; }
+            }
+            return false;
+          });
+        }
+        if (textareaEl) {
+          textareaEl.focus();
+          textareaEl.select();
+          try { return Promise.resolve(document.execCommand('copy')); } catch (e) { return Promise.resolve(false); }
+        }
+        return Promise.resolve(false);
+      }
+
+      // Copy for Google Sites button
+      document.getElementById('btnPublishGoogleSites').addEventListener('click', () => {
+        const htmlStr = buildPublishedHtml();
+        const ta = document.getElementById('txtPublishedHtml');
+        ta.value = htmlStr;
+        const kb = Math.round(htmlStr.length / 1024);
+        const szEl = document.getElementById('lblPublishedSize');
+        if (szEl) szEl.textContent = 'Size: ' + kb + ' KB';
+        const m = document.getElementById('modalPublishCode');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        copyTextReliable(htmlStr, ta).then(ok => {
+          if (ok) showToast('Updated HTML copied! Paste it into Google Sites → Embed Code → Publish.');
+        });
+      });
+
+      document.getElementById('btnClosePublishModal').addEventListener('click', () => {
+        const m = document.getElementById('modalPublishCode');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.getElementById('btnCopyPublishedHtml').addEventListener('click', () => {
+        const ta = document.getElementById('txtPublishedHtml');
+        copyTextReliable(ta.value, ta).then(ok => {
+          showToast(ok ? 'Copied! Now paste into Google Sites Embed Code & click Publish.' : 'Select all (Ctrl+A) and copy (Ctrl+C) from the box.');
+        });
+      });
+
+      document.getElementById('btnModalDownloadHtml').addEventListener('click', () => {
+        const ta = document.getElementById('txtPublishedHtml');
+        triggerDownloadHtml(ta.value || buildPublishedHtml());
+      });
+
+      // Export Published HTML (direct download)
+      document.getElementById('btnExportSite').addEventListener('click', () => {
+        triggerDownloadHtml(buildPublishedHtml());
+      });
+      document.getElementById('btnNavSignUp').addEventListener('click', openContactModal);
+      document.getElementById('btnCloseContact').addEventListener('click', closeContactModal);
+
+      document.getElementById('formContact').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sender = document.getElementById('contactName').value.trim();
+        const scope = document.getElementById('contactScope').value;
+        closeContactModal();
+        e.target.reset();
+        showToast(`Guild Request from ${sender} (${scope}) transmitted!`);
+      });
+
+      document.getElementById('inputCardSearch').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) return;
+        const matchMap = [
+          { tab: 'ABOUT', kw: ['about', 'bio', 'sung', 'monarch', 'cartenon', 'hunter', 'player'] },
+          { tab: 'AFFILIATION', kw: ['affiliation', 'education', 'college', 'university', 'degree'] },
+          { tab: 'STATUS', kw: ['status', 'stat', 'level', 'str', 'agi', 'int', 'vit', 'points'] },
+          { tab: 'EXPERIENCES', kw: ['experience', 'intern', 'job', 'company', 'role', 'career'] },
+          { tab: 'WORK', kw: ['work', 'project', 'portfolio', 'demo', 'app', 'website', 'design', 'build'] },
+          { tab: 'SKILLS', kw: ['skill', 'rust', 'go', 'next', 'react', 'python', 'ai', 'k8s', 'shadow'] },
+          { tab: 'ACHIEVEMENTS', kw: ['achievement', 'award', 'hackathon', 'winner', 'cert', 'star', 'project'] },
+          { tab: 'CONTACT ME', kw: ['contact', 'phone', 'email', 'linkedin', 'insta', 'instagram', 'github', 'call', 'reach'] }
+        ];
+        for (const entry of matchMap) {
+          if (entry.tab.toLowerCase().includes(q) || entry.kw.some(k => k.includes(q) || q.includes(k))) {
+            if (state.activeTab !== entry.tab) {
+              state.activeTab = entry.tab;
+              renderCardHeaderAndRail();
+              renderCardPanel();
+            }
+            break;
+          }
+        }
+      });
+
+      // Admin Editor Category Tabs
+      document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncDraftFromDOM();
+          switchAdminModalTab(btn.getAttribute('data-admin-tab'));
+        });
+      });
+
+      // + Add buttons for Experiences, Achievements, Contact Me, Affiliations, Skills
+      document.getElementById('btnAddExperience').addEventListener('click', () => {
+        syncDraftFromDOM();
+        state.sections.experiences.unshift({
+          role: 'Software Engineer',
+          company: 'New Organization',
+          period: '2025 — PRESENT',
+          desc: 'Describe your role, key projects, and technologies used.'
+        });
+        renderAdminSectionEditors();
+      });
+
+      document.getElementById('btnAddWorkItem').addEventListener('click', () => {
+        syncDraftFromDOM();
+        if (!Array.isArray(state.sections.works)) state.sections.works = [];
+        state.sections.works.unshift({
+          title: 'New Project / Work Title',
+          tag: 'WEB APP • DESIGN',
+          link: 'https://',
+          image: '',
+          desc: 'Describe what you built, key features, and impact.'
+        });
+        renderAdminSectionEditors();
+      });
+
+      document.getElementById('btnCloseWorkLightbox').addEventListener('click', () => {
+        const m = document.getElementById('modalWorkLightbox');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+
+      document.getElementById('btnAddAchievement').addEventListener('click', () => {
+        syncDraftFromDOM();
+        state.sections.achievements.unshift({
+          title: 'New Achievement / Award',
+          badge: 'WINNER',
+          issuer: 'Organization / Year',
+          desc: 'Describe the milestone, recognition, or impact.'
+        });
+        renderAdminSectionEditors();
+      });
+
+      document.getElementById('btnAddContactItem').addEventListener('click', () => {
+        syncDraftFromDOM();
+        state.sections.contacts.push({
+          label: 'Social / Link',
+          value: '@yourhandle',
+          link: 'https://'
+        });
+        renderAdminSectionEditors();
+      });
+
+      document.getElementById('btnAddAffiliation').addEventListener('click', () => {
+        syncDraftFromDOM();
+        state.sections.affiliations.push({
+          role: 'Degree / Role',
+          org: 'Institution Name',
+          period: '2024 — 2026',
+          desc: 'Key focus areas or honors.'
+        });
+        renderAdminSectionEditors();
+      });
+
+      document.getElementById('btnAddSkill').addEventListener('click', () => {
+        syncDraftFromDOM();
+        state.sections.skills.push({
+          name: 'New Skill / Tech Stack',
+          level: 'Lv. MAX',
+          type: 'ACTIVE'
+        });
+        renderAdminSectionEditors();
+      });
+
+      document.getElementById('btnOpenCustomizer').addEventListener('click', () => openCustomizerModal('profile'));
+      document.getElementById('btnCloseCustomizer').addEventListener('click', closeCustomizerModal);
+
+      document.getElementById('btnResetDefaults').addEventListener('click', () => {
+        state.customProfile = JSON.parse(JSON.stringify(DEFAULT_STATE.customProfile));
+        state.sections = JSON.parse(JSON.stringify(DEFAULT_STATE.sections));
+        saveState();
+        populateCustomizerInputs();
+        renderAll();
+        showToast('Restored default Shadow Card profile and sections.');
+      });
+
+      document.getElementById('formCustomizer').addEventListener('submit', (e) => {
+        e.preventDefault();
+        syncDraftFromDOM();
+        state.customProfile.name = document.getElementById('inputSungName').value.trim() || 'SUNG JIN WOO';
+        state.customProfile.aka = document.getElementById('inputSungAka').value.trim() || 'Shadow Monarch A.K.A';
+        state.customProfile.sub = document.getElementById('inputSungSub').value.trim() || '(성진우)';
+        const b1 = document.getElementById('inputSungBio1').value.trim();
+        const b2 = document.getElementById('inputSungBio2').value.trim();
+        state.customProfile.originalBio1 = b1;
+        state.customProfile.originalBio2 = b2;
+        state.customProfile.portfolioBio1 = b1;
+        state.customProfile.portfolioBio2 = b2;
+        state.customProfile.rankLetter = document.getElementById('inputRankLetter').value.trim() || 'S';
+        const newPass = document.getElementById('inputAdminPasscode').value.trim();
+        if (newPass) state.adminPasscode = newPass;
+
+        saveState();
+        renderAll();
+        closeCustomizerModal();
+        showToast('All portfolio sections & contact details saved!');
+      });
+    }
+
+    function initParticles() {
+      const emberCanvas = document.getElementById('canvasEmbers');
+      if (!emberCanvas) return;
+      const eCtx = emberCanvas.getContext('2d');
+
+      function resizeCanvas() {
+        emberCanvas.width = emberCanvas.parentElement.clientWidth || 860;
+        emberCanvas.height = emberCanvas.parentElement.clientHeight || 480;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const petals = Array.from({ length: 36 }, () => ({
+        x: Math.random() * 900,
+        y: Math.random() * 480,
+        rx: 3 + Math.random() * 5.5,
+        ry: 1.8 + Math.random() * 3,
+        vx: -0.35 + Math.random() * 0.9,
+        vy: 0.35 + Math.random() * 0.75,
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 0.03,
+        alpha: 0.25 + Math.random() * 0.55,
+        hue: 345 + Math.random() * 20
+      }));
+
+      const embers = Array.from({ length: 52 }, () => ({
+        x: Math.random() * 900,
+        y: Math.random() * 480,
+        len: 4 + Math.random() * 11,
+        vx: -0.45 - Math.random() * 0.65,
+        vy: -0.65 - Math.random() * 1.15,
+        alpha: 0.35 + Math.random() * 0.65,
+        width: 1 + Math.random() * 1.8,
+        color: Math.random() > 0.35 ? '#ff6b2b' : '#ffc247'
+      }));
+
+      function animate() {
+        const w = emberCanvas.width;
+        const h = emberCanvas.height;
+        const pType = state.charConfig.particleType || 'embers';
+
+        eCtx.clearRect(0, 0, w, h);
+
+        if (pType === 'petals' || pType === 'shadow') {
+          const isShadow = pType === 'shadow';
+          for (const p of petals) {
+            p.x += p.vx;
+            p.y += isShadow ? -Math.abs(p.vy) : p.vy;
+            p.angle += p.vAngle;
+
+            if (!isShadow && p.y > h + 15) { p.y = -12; p.x = Math.random() * w; }
+            if (isShadow && p.y < -15) { p.y = h + 12; p.x = Math.random() * w; }
+            if (p.x > w + 15) { p.x = -12; }
+            if (p.x < -15) { p.x = w + 12; }
+
+            eCtx.save();
+            eCtx.translate(p.x, p.y);
+            eCtx.rotate(p.angle);
+            eCtx.beginPath();
+            if (isShadow) {
+              eCtx.arc(0, 0, p.rx * 0.85, 0, Math.PI * 2);
+              eCtx.fillStyle = `hsla(265, 90%, 70%, ${p.alpha})`;
+              eCtx.shadowColor = 'rgba(139, 92, 246, 0.85)';
+              eCtx.shadowBlur = 12;
+            } else {
+              eCtx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+              eCtx.fillStyle = `hsla(${p.hue}, 78%, 68%, ${p.alpha})`;
+              eCtx.shadowColor = 'rgba(255, 110, 130, 0.55)';
+              eCtx.shadowBlur = 6;
+            }
+            eCtx.fill();
+            eCtx.restore();
+          }
+        } else if (pType !== 'none') {
+          const isGold = pType === 'sparks';
+          for (const em of embers) {
+            em.x += em.vx;
+            em.y += em.vy;
+
+            if (em.y < -15 || em.x < -15) {
+              em.y = h + Math.random() * 20;
+              em.x = Math.random() * (w + 80);
+            }
+
+            eCtx.save();
+            eCtx.beginPath();
+            eCtx.moveTo(em.x, em.y);
+            eCtx.lineTo(em.x - em.vx * em.len, em.y - em.vy * em.len);
+            eCtx.strokeStyle = isGold ? '#fde047' : em.color;
+            eCtx.globalAlpha = em.alpha;
+            eCtx.lineWidth = em.width;
+            eCtx.lineCap = 'round';
+            eCtx.shadowColor = isGold ? '#facc15' : '#ff5500';
+            eCtx.shadowBlur = 8;
+            eCtx.stroke();
+            eCtx.restore();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function bootPortfolio() {
+      if (window.__portfolioBooted) return;
+      window.__portfolioBooted = true;
+      BUILTIN_SUNG_SRC = document.getElementById('imgCharSung').src;
+      renderAll();
+      initListeners();
+      initParticles();
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootPortfolio);
+    } else {
+      bootPortfolio();
+    }
+  </script>
+
+</body></html>
